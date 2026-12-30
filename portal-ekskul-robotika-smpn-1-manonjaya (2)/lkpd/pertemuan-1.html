@@ -1,0 +1,3297 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LKPD Pertemuan 1: Logika Urutan — Robotika SMPN 1 Manonjaya</title>
+    <meta
+      name="description"
+      content="LKPD interaktif Pertemuan 1 Logika Urutan (Scratch ke Python) dengan level Beginner, Intermediate, Expert, editor deteksi typo real-time, simulasi robot, narasi 30 detik, dan piagam otomatis."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('robotika_manonjaya_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      /* Gaya khusus LKPD Pertemuan 1 — memakai variabel warna & tipografi dari ../style.css */
+      .lkpd-page {
+        padding: 28px 0 64px;
+      }
+
+      .lkpd-hero {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 24px;
+      }
+
+      @media (min-width: 900px) {
+        .lkpd-hero {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 32px;
+        }
+      }
+
+      .lkpd-hero-meta {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        color: var(--accent-text);
+        margin-bottom: 6px;
+      }
+
+      .lkpd-page-title {
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .lkpd-page-desc {
+        margin-top: 8px;
+        max-width: 62ch;
+        color: var(--text-body);
+        font-size: 0.98rem;
+      }
+
+      .lkpd-overall-box {
+        min-width: 240px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .lkpd-overall-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .lkpd-overall-row strong {
+        color: var(--text);
+        font-family: var(--font-mono);
+      }
+
+      /* Bar atas: Identitas & Audio Narasi 30 detik */
+      .prep-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      @media (min-width: 960px) {
+        .prep-grid {
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+          gap: 20px;
+        }
+      }
+
+      .panel-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+      }
+
+      .panel-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .panel-sub {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .audio-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .speed-select {
+        min-height: 38px;
+        padding: 6px 10px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .audio-progress {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+
+      .audio-progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--accent);
+        transition: width 160ms linear;
+      }
+
+      .audio-script-details {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+
+      .audio-script-summary {
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-text);
+        user-select: none;
+      }
+
+      .audio-script-text {
+        margin-top: 8px;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--text-body);
+      }
+
+      .identity-fields {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 520px) {
+        .identity-fields {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .field-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .field-input {
+        min-height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+
+      /* Tab Level: Beginner, Intermediate, Expert + Piagam */
+      .level-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 6px;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-bottom: 20px;
+      }
+
+      .level-tab {
+        flex: 1 1 160px;
+        min-height: 48px;
+        padding: 8px 14px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease), color 150ms var(--ease),
+          border-color 150ms var(--ease);
+      }
+
+      .level-tab:hover {
+        color: var(--text);
+        background: var(--surface-hover);
+      }
+
+      .level-tab.is-active {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .level-tab-status {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--text-muted);
+      }
+
+      .level-tab.is-done .level-tab-status {
+        color: var(--success-text);
+      }
+
+      /* Dua Zona Sandbox (Scratch/Python kiri, Simulasi kanan) */
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .workspace-grid {
+          grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+          gap: 24px;
+        }
+      }
+
+      .mission-banner {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      @media (min-width: 768px) {
+        .mission-banner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+        }
+      }
+
+      .mission-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--accent-text);
+        margin-bottom: 2px;
+      }
+
+      .mission-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .mission-goal {
+        margin-top: 4px;
+        font-size: 0.92rem;
+        color: var(--text-body);
+      }
+
+      .mission-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        gap: 4px;
+        padding: 3px;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+
+      .mode-btn {
+        min-height: 34px;
+        padding: 4px 12px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .mode-btn.is-active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Palet Blok Scratch */
+      .block-palette {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .scratch-block {
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: transform 120ms var(--ease), filter 120ms var(--ease);
+      }
+
+      .scratch-block:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .scratch-block:active {
+        transform: translateY(1px);
+      }
+
+      .blk-motion {
+        background: #0284c7;
+        border-color: #0369a1;
+      }
+
+      .blk-turn {
+        background: #4f46e5;
+        border-color: #4338ca;
+      }
+
+      .blk-sensor {
+        background: #0d9488;
+        border-color: #0f766e;
+      }
+
+      .blk-action {
+        background: #d97706;
+        border-color: #b45309;
+      }
+
+      .scratch-block code {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 500;
+        opacity: 0.9;
+      }
+
+      /* Susunan Blok Aktif */
+      .stack-area {
+        min-height: 180px;
+        max-height: 360px;
+        overflow-y: auto;
+        padding: 12px;
+        background: var(--bg-muted);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .stack-empty {
+        margin: auto;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        padding: 20px 12px;
+      }
+
+      .stack-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+      }
+
+      .stack-item.is-running {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .stack-item-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .stack-index {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        width: 22px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .stack-color-bar {
+        width: 6px;
+        height: 26px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+
+      .stack-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stack-py {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .stack-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .icon-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .icon-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .icon-btn-del:hover:not(:disabled) {
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      /* Editor Kode Python + Deteksi Typo Real-Time */
+      .editor-shell {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: #0f172a;
+      }
+
+      html.dark .editor-shell {
+        background: #09101d;
+        border-color: var(--border-strong);
+      }
+
+      .editor-gutter {
+        padding: 14px 8px 14px 4px;
+        background: #172235;
+        color: #64748b;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        line-height: 1.65;
+        text-align: right;
+        user-select: none;
+        overflow: hidden;
+      }
+
+      .editor-gutter .is-active-line {
+        color: #38bdf8;
+        font-weight: 700;
+      }
+
+      .editor-gutter .is-error-line {
+        color: #f87171;
+        font-weight: 700;
+      }
+
+      .python-textarea {
+        width: 100%;
+        min-height: 228px;
+        padding: 14px;
+        border: 0;
+        resize: vertical;
+        background: transparent;
+        color: #e2e8f0;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        line-height: 1.65;
+        tab-size: 4;
+        outline: none;
+      }
+
+      .python-textarea::placeholder {
+        color: #64748b;
+      }
+
+      .lint-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+      }
+
+      .lint-summary.is-ok {
+        background: var(--success-soft);
+        color: var(--success-text);
+        border-color: var(--success);
+      }
+
+      .lint-summary.is-warn {
+        background: var(--amber-soft);
+        color: var(--amber);
+        border-color: var(--amber);
+      }
+
+      .lint-summary.is-err {
+        background: var(--danger-soft);
+        color: var(--danger);
+        border-color: var(--danger);
+      }
+
+      .lint-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .lint-item {
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        font-size: 0.85rem;
+        color: var(--text);
+      }
+
+      .lint-item-msg strong {
+        font-family: var(--font-mono);
+        color: var(--danger);
+        margin-right: 6px;
+      }
+
+      .lint-item.is-info .lint-item-msg strong {
+        color: var(--amber);
+      }
+
+      .lint-fix-btn {
+        padding: 5px 10px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent-text);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .lint-fix-btn:hover {
+        filter: brightness(0.95);
+      }
+
+      /* Simulasi Grid Robot */
+      .sim-stage {
+        position: relative;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        overflow: hidden;
+      }
+
+      .sim-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 8px;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+      }
+
+      .sim-cell {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        overflow: hidden;
+      }
+
+      .sim-cell-coord {
+        position: absolute;
+        top: 5px;
+        left: 7px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        opacity: 0.75;
+      }
+
+      .sim-cell.is-obstacle {
+        background: #334155;
+        border-color: #1e293b;
+        color: #f8fafc;
+      }
+
+      html.dark .sim-cell.is-obstacle {
+        background: #1e293b;
+        border-color: #475569;
+      }
+
+      .sim-cell.is-start {
+        border-color: var(--accent);
+      }
+
+      .sim-cell.is-finish {
+        border-color: var(--success);
+      }
+
+      .sim-cell.is-finish.is-lit {
+        background: var(--success-soft);
+      }
+
+      .cell-label {
+        margin-top: 2px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: center;
+        line-height: 1.1;
+      }
+
+      .sim-cell.is-obstacle .cell-label {
+        color: #e2e8f0;
+      }
+
+      .sim-item-icon {
+        width: 34px;
+        height: 34px;
+        transition: transform 240ms var(--ease), opacity 240ms var(--ease);
+      }
+
+      .sim-item-icon.is-collected {
+        opacity: 0.22;
+        transform: scale(0.7);
+      }
+
+      .radar-ring {
+        position: absolute;
+        inset: 14%;
+        border-radius: 50%;
+        border: 2px solid var(--success);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .sim-cell.is-scanning .radar-ring {
+        animation: radarPulse 750ms ease-out 2;
+      }
+
+      @keyframes radarPulse {
+        0% {
+          transform: scale(0.4);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(1.25);
+          opacity: 0;
+        }
+      }
+
+      /* Sprite Robot Bergerak */
+      .sim-robot-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .robot-sprite {
+        position: absolute;
+        width: 25%;
+        height: 33.3333%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 4;
+      }
+
+      .robot-body {
+        width: 56%;
+        height: 56%;
+        min-width: 40px;
+        min-height: 40px;
+        max-width: 64px;
+        max-height: 64px;
+        border-radius: 14px;
+        background: var(--accent);
+        border: 3px solid #ffffff;
+        box-shadow: 0 8px 20px rgba(15, 27, 45, 0.26);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: transform 280ms var(--ease), background-color 200ms var(--ease);
+      }
+
+      .robot-body.is-led-on {
+        background: var(--success);
+        box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.24), 0 8px 20px rgba(15, 27, 45, 0.26);
+      }
+
+      .robot-body.is-bump {
+        animation: robotBump 340ms ease-in-out;
+        background: var(--danger);
+      }
+
+      @keyframes robotBump {
+        0%,
+        100% {
+          margin-left: 0;
+        }
+        25% {
+          margin-left: -8px;
+        }
+        75% {
+          margin-left: 8px;
+        }
+      }
+
+      .robot-arrow {
+        color: #ffffff;
+        width: 24px;
+        height: 24px;
+      }
+
+      .sim-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sim-speed {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .sim-status-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px 12px;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 0.8rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sim-stat strong {
+        display: block;
+        color: var(--text);
+        font-family: var(--font-mono);
+      }
+
+      .sim-stat span {
+        color: var(--text-muted);
+      }
+
+      .sim-log {
+        min-height: 112px;
+        max-height: 170px;
+        overflow-y: auto;
+        padding: 10px 12px;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        line-height: 1.55;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .log-entry {
+        color: var(--text-body);
+      }
+      .log-entry.is-ok {
+        color: var(--success-text);
+        font-weight: 600;
+      }
+      .log-entry.is-err {
+        color: var(--danger);
+        font-weight: 600;
+      }
+      .log-entry.is-info {
+        color: var(--accent-text);
+      }
+
+      /* Panel Sukses Level */
+      .level-result-box {
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--success);
+        background: var(--success-soft);
+        color: var(--text);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .level-result-box strong {
+        color: var(--success-text);
+        display: block;
+        font-size: 0.98rem;
+      }
+
+      .level-result-box p {
+        font-size: 0.88rem;
+        color: var(--text);
+      }
+
+      /* Panel Piagam */
+      .cert-panel-locked {
+        text-align: center;
+        padding: 40px 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cert-checklist {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 24px;
+        margin: 6px 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .cert-checklist .is-done {
+        color: var(--success-text);
+        font-weight: 600;
+      }
+
+      .cert-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .cert-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .cert-id-line {
+        margin-top: 18px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: #475569;
+      }
+
+      .cert-level-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 24px;
+        margin: 12px 0 18px;
+        font-size: 0.88rem;
+        color: #0f172a;
+        font-weight: 600;
+      }
+
+      /* Refensi sintaks ringkas */
+      .cheat-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+      }
+
+      .cheat-table th,
+      .cheat-table td {
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+
+      .cheat-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .cheat-table code {
+        font-family: var(--font-mono);
+        color: var(--accent-text);
+        font-weight: 600;
+      }
+
+      /* Print hanya piagam saat berada di tab piagam */
+      @media print {
+        .site-header,
+        .lkpd-hero,
+        .prep-grid,
+        .level-nav,
+        .workspace-wrap,
+        .cert-toolbar,
+        .site-footer,
+        .toast,
+        .no-print {
+          display: none !important;
+        }
+        .lkpd-page {
+          padding: 0 !important;
+        }
+        .certificate-sheet {
+          border: 6px double #0284c7 !important;
+          box-shadow: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="../index.html" class="brand-link">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2" />
+            <rect x="10.5" y="10.5" width="7" height="7" rx="1.5" fill="currentColor" />
+            <path
+              d="M10 2V6M18 2V6M10 22V26M18 22V26M2 10H6M2 18H6M22 10H26M22 18H26"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>SMPN 1 Manonjaya</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigasi LKPD">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../index.html#daftar-lkpd" class="nav-link is-active">Daftar LKPD</a>
+          <a href="../index.html#kelompok" class="nav-link">5 Kelompok</a>
+          <a href="pertemuan-2.html" class="nav-link">Pertemuan 2</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="btn-theme-toggle"
+            aria-label="Aktifkan mode gelap"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span id="theme-label">Gelap</span>
+          </button>
+          <a href="../index.html#daftar-lkpd" class="btn btn-secondary btn-sm">Portal Utama</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="lkpd-page">
+      <div class="container">
+        <!-- HEADER LKPD -->
+        <section class="lkpd-hero">
+          <div>
+            <p class="lkpd-hero-meta">Pertemuan 01 · Level Dasar · Scratch ke Python · 90 menit</p>
+            <h1 class="lkpd-page-title">LKPD Interaktif: Logika Urutan</h1>
+            <p class="lkpd-page-desc">
+              Susun blok visual ala Scratch, ubah ke kode Python, perbaiki typo secara langsung, dan
+              uji urutan perintah lewat simulasi robot. Selesaikan ketiga level untuk membuka piagam
+              otomatis.
+            </p>
+          </div>
+
+          <div class="lkpd-overall-box" aria-live="polite">
+            <div class="lkpd-overall-row">
+              <span>Progres Level LKPD 1</span>
+              <strong id="overall-level-count">0/3 selesai</strong>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-level-bar">
+              <div class="progress-fill" id="overall-level-fill"></div>
+            </div>
+            <span class="panel-sub" id="overall-level-note">Mulai dari level Beginner.</span>
+          </div>
+        </section>
+
+        <!-- BAR PERSIAPAN: AUDIO NARASI 30 DETIK & IDENTITAS -->
+        <section class="prep-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Audio Narasi Briefing (30 Detik)</h2>
+                <p class="panel-sub" id="audio-status">Siap diputar dengan suara browser (Bahasa Indonesia)</p>
+              </div>
+              <div class="audio-controls">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-audio-play">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <span id="audio-play-label">Putar Narasi</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-audio-pause" disabled>Jeda</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-audio-stop" disabled>Ulangi</button>
+                <select id="audio-rate" class="speed-select" aria-label="Kecepatan suara narasi">
+                  <option value="0.85">0.85× Lambat</option>
+                  <option value="1" selected>1.0× Normal</option>
+                  <option value="1.15">1.15× Cepat</option>
+                </select>
+              </div>
+            </div>
+            <div class="audio-progress" aria-hidden="true">
+              <div class="audio-progress-fill" id="audio-progress-fill"></div>
+            </div>
+            <details class="audio-script-details">
+              <summary class="audio-script-summary">Lihat teks naskah narasi 30 detik</summary>
+              <p class="audio-script-text" id="audio-script-text"></p>
+            </details>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Identitas Siswa &amp; Kelompok</h2>
+                <p class="panel-sub">Tersimpan otomatis untuk piagam &amp; tracker</p>
+              </div>
+            </div>
+            <div class="identity-fields">
+              <div class="field-wrap">
+                <label class="field-label" for="student-name">Nama Siswa / Ketua</label>
+                <input
+                  type="text"
+                  id="student-name"
+                  class="field-input"
+                  maxlength="50"
+                  placeholder="Contoh: Ahmad Fauzan"
+                />
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="student-group">Kelompok</label>
+                <select id="student-group" class="field-input">
+                  <option value="1">Kelompok 1 · Kit #1</option>
+                  <option value="2">Kelompok 2 · Kit #2</option>
+                  <option value="3">Kelompok 3 · Kit #3</option>
+                  <option value="4">Kelompok 4 · Kit #4</option>
+                  <option value="5">Kelompok 5 · Kit #5</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NAVIGASI 3 LEVEL + PIAGAM -->
+        <nav class="level-nav" role="tablist" aria-label="Pilih level latihan LKPD Pertemuan 1">
+          <button type="button" class="level-tab is-active" role="tab" aria-selected="true" data-tab="beginner">
+            <span>1. Beginner</span>
+            <span class="level-tab-status" id="tab-status-beginner">Belum</span>
+          </button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-tab="intermediate">
+            <span>2. Intermediate</span>
+            <span class="level-tab-status" id="tab-status-intermediate">Belum</span>
+          </button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-tab="expert">
+            <span>3. Expert</span>
+            <span class="level-tab-status" id="tab-status-expert">Belum</span>
+          </button>
+          <button type="button" class="level-tab" role="tab" aria-selected="false" data-tab="piagam">
+            <span>4. Piagam</span>
+            <span class="level-tab-status" id="tab-status-piagam">Terkunci</span>
+          </button>
+        </nav>
+
+        <!-- WORKSPACE LATIHAN (Dipakai bersama untuk Beginner, Intermediate, Expert) -->
+        <div class="workspace-wrap" id="workspace-wrap">
+          <div class="mission-banner">
+            <div>
+              <p class="mission-kicker" id="mission-kicker">Level 1 · Beginner</p>
+              <h2 class="mission-title" id="mission-title">Antarkan Robot ke Garis Finish</h2>
+              <p class="mission-goal" id="mission-goal">
+                Susun langkah berurutan agar robot maju, mengambil baterai, mencapai Finish, lalu menyalakan LED hijau.
+              </p>
+            </div>
+            <div class="mission-legend" id="mission-legend"></div>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- ZONA KIRI: BLOK SCRATCH & EDITOR PYTHON -->
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">Ruang Susun Kode</h3>
+                    <p class="panel-sub" id="editor-hint">Klik blok Scratch untuk menambahkan urutan perintah.</p>
+                  </div>
+                  <div class="mode-switch" role="tablist" aria-label="Pilih mode editor">
+                    <button type="button" class="mode-btn is-active" id="btn-mode-blocks" role="tab" aria-selected="true">
+                      Blok Scratch
+                    </button>
+                    <button type="button" class="mode-btn" id="btn-mode-python" role="tab" aria-selected="false">
+                      Kode Python
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TAMPILAN BLOK SCRATCH -->
+                <div id="view-blocks" style="display: flex; flex-direction: column; gap: 12px;">
+                  <div>
+                    <p class="field-label" style="margin-bottom: 8px;">Palet Blok (klik untuk menambahkan):</p>
+                    <div class="block-palette" id="block-palette"></div>
+                  </div>
+
+                  <div>
+                    <div class="panel-head" style="margin-bottom: 6px;">
+                      <p class="field-label">Susunan Blok Saat Ini (<span id="stack-count">0</span> langkah)</p>
+                      <button type="button" class="btn-link-inline" id="btn-clear-blocks">Kosongkan Blok</button>
+                    </div>
+                    <div class="stack-area" id="stack-area"></div>
+                  </div>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-to-python">
+                      Ubah ke Kode Python &amp; Periksa
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-load-hint">
+                      Lihat Petunjuk
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TAMPILAN EDITOR PYTHON DENGAN DETEKSI TYPO REAL-TIME -->
+                <div id="view-python" style="display: flex; flex-direction: column; gap: 12px;" hidden>
+                  <div class="editor-shell">
+                    <div class="editor-gutter" id="editor-gutter" aria-hidden="true">1</div>
+                    <textarea
+                      id="python-editor"
+                      class="python-textarea"
+                      spellcheck="false"
+                      autocapitalize="off"
+                      autocomplete="off"
+                      autocorrect="off"
+                      aria-label="Editor kode Python"
+                      placeholder="# Tulis perintah berurutan satu baris per langkah&#10;maju()"
+                    ></textarea>
+                  </div>
+
+                  <div class="lint-summary is-ok" id="lint-summary" aria-live="polite">
+                    <span id="lint-summary-text">Menunggu perintah...</span>
+                    <button type="button" class="btn-link-inline" id="btn-fix-all" hidden>Perbaiki Semua</button>
+                  </div>
+
+                  <ul class="lint-list" id="lint-list" aria-live="polite"></ul>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-editor">Kosongkan Editor</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-load-starter">Muat Contoh Awal</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-load-hint-py">Lihat Petunjuk</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KAMUS SINGKAT SCRATCH KE PYTHON -->
+              <div class="panel-card">
+                <h3 class="panel-title">Kamus Mini Scratch ke Python</h3>
+                <table class="cheat-table">
+                  <thead>
+                    <tr>
+                      <th>Blok Scratch</th>
+                      <th>Kode Python</th>
+                      <th>Fungsi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Maju 1 kotak</td>
+                      <td><code>maju()</code></td>
+                      <td>Bergerak 1 langkah ke arah hadap robot</td>
+                    </tr>
+                    <tr>
+                      <td>Belok kiri 90°</td>
+                      <td><code>belok_kiri()</code></td>
+                      <td>Memutar hadap robot berlawanan jarum jam</td>
+                    </tr>
+                    <tr>
+                      <td>Belok kanan 90°</td>
+                      <td><code>belok_kanan()</code></td>
+                      <td>Memutar hadap robot searah jarum jam</td>
+                    </tr>
+                    <tr>
+                      <td>Ambil baterai</td>
+                      <td><code>ambil_baterai()</code></td>
+                      <td>Mengambil sel energi di kotak yang sama</td>
+                    </tr>
+                    <tr>
+                      <td>Baca sensor</td>
+                      <td><code>baca_sensor()</code></td>
+                      <td>Memindai stasiun sensor jarak</td>
+                    </tr>
+                    <tr>
+                      <td>Nyalakan LED</td>
+                      <td><code>nyalakan_led()</code></td>
+                      <td>Menyalakan lampu hijau tanda selesai</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- ZONA KANAN: SIMULASI ANIMASI & LOG EKSEKUSI -->
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">Simulasi Arena Robot (4 × 3)</h3>
+                    <p class="panel-sub" id="sim-subtitle">Posisi awal: A2 menghadap Timur (→)</p>
+                  </div>
+                  <div class="sim-speed">
+                    <label for="sim-speed">Kecepatan:</label>
+                    <select id="sim-speed" class="speed-select" aria-label="Kecepatan simulasi robot">
+                      <option value="700">Lambat</option>
+                      <option value="420" selected>Normal</option>
+                      <option value="220">Cepat</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="sim-stage">
+                  <div class="sim-grid" id="sim-grid" aria-label="Arena simulasi robot 4 kolom kali 3 baris"></div>
+                </div>
+
+                <div class="sim-controls">
+                  <button type="button" class="btn btn-primary" id="btn-run-sim">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                    <span>Jalankan</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-step-sim">Langkah Demi Langkah</button>
+                  <button type="button" class="btn btn-secondary" id="btn-reset-sim">Reset</button>
+                </div>
+
+                <div class="sim-status-bar" aria-live="polite">
+                  <div class="sim-stat">
+                    <span>Posisi</span>
+                    <strong id="stat-pos">A2 · →</strong>
+                  </div>
+                  <div class="sim-stat">
+                    <span>Objektif</span>
+                    <strong id="stat-obj">0/2</strong>
+                  </div>
+                  <div class="sim-stat">
+                    <span>Status LED</span>
+                    <strong id="stat-led">Mati</strong>
+                  </div>
+                </div>
+
+                <div id="level-result-slot" hidden></div>
+
+                <div>
+                  <p class="field-label" style="margin-bottom: 6px;">Catatan Eksekusi Langsung</p>
+                  <div class="sim-log" id="sim-log" role="log" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PIAGAM OTOMATIS -->
+        <section id="certificate-section" hidden>
+          <div id="cert-locked-view" class="cert-panel-locked">
+            <h2 class="section-title">Piagam Penyelesaian Belum Terbuka</h2>
+            <p class="lkpd-page-desc" style="margin-top: 0; text-align: center;">
+              Selesaikan ketiga level latihan (Beginner, Intermediate, dan Expert) agar piagam
+              otomatis SMP Negeri 1 Manonjaya aktif dan siap dicetak.
+            </p>
+            <div class="cert-checklist" id="cert-checklist"></div>
+            <button type="button" class="btn btn-primary" id="btn-go-next-incomplete">
+              Lanjutkan Level Berikutnya
+            </button>
+          </div>
+
+          <div id="cert-unlocked-view" hidden>
+            <div class="cert-toolbar no-print">
+              <div>
+                <h2 class="panel-title">Selamat! Semua 3 Level LKPD 1 Selesai</h2>
+                <p class="panel-sub">Isi nama siswa dan kelompok di bagian atas jika ingin memperbarui teks pada piagam.</p>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-secondary" id="btn-sync-portal-tracker">
+                  Tandai Selesai di Tracker Portal
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-download-cert-html">
+                  Unduh Piagam (HTML)
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-print-cert">
+                  Cetak / Simpan PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="certificate-sheet" id="certificate-sheet"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER RINGKAS -->
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0;">
+          <div class="footer-brand">
+            <strong>SMP Negeri 1 Manonjaya</strong>
+            <span aria-hidden="true">·</span>
+            <span>LKPD Pertemuan 1: Logika Urutan</span>
+          </div>
+          <nav class="footer-nav" aria-label="Tautan bawah">
+            <a href="../index.html">Beranda Portal</a>
+            <a href="../index.html#daftar-lkpd">Daftar LKPD</a>
+            <a href="pertemuan-2.html">Pertemuan 2</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Memuat data sekolah & naskah podcast (dengan fallback internal jika file dibuka terpisah) -->
+    <script src="../data.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        /* =================================================================
+         * DATA SEKOLAH & FALLBACK OFFLINE
+         * ================================================================= */
+        var PORTAL = window.PORTAL_DATA || null;
+        var SCHOOL_INFO = PORTAL
+          ? PORTAL.sekolah
+          : {
+              nama: 'SMP Negeri 1 Manonjaya',
+              ekskul: 'Ekstrakurikuler Robotika',
+              pejabat: {
+                kepalaSekolah: {
+                  label: 'Mengetahui,',
+                  jabatan: 'Kepala Sekolah',
+                  nama: 'Asep Nurulloh',
+                  nip: 'NIP. ....................',
+                },
+                pembina: {
+                  label: 'Manonjaya, ....................',
+                  jabatan: 'Pembina Ekskul Robotika',
+                  nama: 'Tata Iswadi',
+                  nip: 'NIP. ....................',
+                },
+              },
+            };
+
+        var DEFAULT_SCRIPT =
+          'Halo sobat robotika SMP Negeri 1 Manonjaya! Pernah bayangkan apa jadinya kalau kita menuang teh sebelum air panas? Robot juga begitu. Di pertemuan pertama ini, kita akan belajar logika urutan atau sequence. Sebelum menyentuh kabel Arduino, kita melatih otak dulu lewat blok Scratch dan langkah sederhana ala Python. Ingat: robot itu super cepat, tapi hanya patuh pada urutan perintah yang kita tulis. Siapkan kelompokmu, pastikan peran aktif, dan mari pecahkan tantangan pertama hari ini!';
+
+        var NARRATION_SCRIPT =
+          PORTAL && PORTAL.pertemuan && PORTAL.pertemuan[0] && PORTAL.pertemuan[0].podcast
+            ? PORTAL.pertemuan[0].podcast.naskah
+            : DEFAULT_SCRIPT;
+
+        var STORAGE_KEY = 'robotika_manonjaya_lkpd_p1_v1';
+        var THEME_KEY = 'robotika_manonjaya_theme';
+        var TRACKER_KEY = 'robotika_manonjaya_progress_v1';
+
+        /* =================================================================
+         * DEFINISI PERINTAH SCRATCH <-> PYTHON
+         * ================================================================= */
+        var COMMANDS = {
+          maju: {
+            fn: 'maju',
+            py: 'maju()',
+            label: 'Maju 1 kotak',
+            cls: 'blk-motion',
+            color: '#0284c7',
+          },
+          belok_kiri: {
+            fn: 'belok_kiri',
+            py: 'belok_kiri()',
+            label: 'Belok kiri 90°',
+            cls: 'blk-turn',
+            color: '#4f46e5',
+          },
+          belok_kanan: {
+            fn: 'belok_kanan',
+            py: 'belok_kanan()',
+            label: 'Belok kanan 90°',
+            cls: 'blk-turn',
+            color: '#4f46e5',
+          },
+          ambil_baterai: {
+            fn: 'ambil_baterai',
+            py: 'ambil_baterai()',
+            label: 'Ambil baterai',
+            cls: 'blk-action',
+            color: '#d97706',
+          },
+          baca_sensor: {
+            fn: 'baca_sensor',
+            py: 'baca_sensor()',
+            label: 'Baca sensor',
+            cls: 'blk-sensor',
+            color: '#0d9488',
+          },
+          nyalakan_led: {
+            fn: 'nyalakan_led',
+            py: 'nyalakan_led()',
+            label: 'Nyalakan LED',
+            cls: 'blk-action',
+            color: '#0d9488',
+          },
+        };
+        var VALID_FN_NAMES = Object.keys(COMMANDS);
+
+        // Arah: 0=Utara(↑), 1=Timur(→), 2=Selatan(↓), 3=Barat(←)
+        var DIRS = [
+          {name: 'Utara', arrow: '↑', dx: 0, dy: -1, deg: -90},
+          {name: 'Timur', arrow: '→', dx: 1, dy: 0, deg: 0},
+          {name: 'Selatan', arrow: '↓', dx: 0, dy: 1, deg: 90},
+          {name: 'Barat', arrow: '←', dx: -1, dy: 0, deg: 180},
+        ];
+
+        var COLS = ['A', 'B', 'C', 'D'];
+
+        /* =================================================================
+         * KONFIGURASI 3 LEVEL (Grid 4x3)
+         * ================================================================= */
+        var LEVELS = {
+          beginner: {
+            id: 'beginner',
+            kicker: 'Level 1 · Beginner',
+            title: 'Antarkan Robot ke Garis Finish',
+            goal: 'Susun perintah berurutan: maju melewati lintasan, ambil baterai di C2, tiba di Finish (D2), lalu nyalakan LED hijau.',
+            defaultMode: 'blocks',
+            cols: 4,
+            rows: 3,
+            start: {x: 0, y: 1, dir: 1},
+            finish: {x: 3, y: 1},
+            obstacles: [
+              {x: 1, y: 0},
+              {x: 2, y: 2},
+            ],
+            batteries: [{x: 2, y: 1}],
+            sensors: [],
+            requireLed: true,
+            palette: ['maju', 'ambil_baterai', 'nyalakan_led', 'belok_kiri'],
+            starterBlocks: ['maju', 'maju'],
+            starterCode: '# Level 1: Lengkapi urutan agar sampai ke D2\nmaju()\nmaju()\n',
+            hint: 'Urutan tepat: maju(), maju(), ambil_baterai(), maju(), nyalakan_led().',
+          },
+          intermediate: {
+            id: 'intermediate',
+            kicker: 'Level 2 · Intermediate',
+            title: 'Belok di Tikungan & Baca Sensor',
+            goal: 'Hindari rintangan di C3! Belok ke utara di B3, baca sensor jarak di B2, belok ke timur, menuju Finish (D2), dan nyalakan LED hijau.',
+            defaultMode: 'blocks',
+            cols: 4,
+            rows: 3,
+            start: {x: 0, y: 2, dir: 1},
+            finish: {x: 3, y: 1},
+            obstacles: [
+              {x: 2, y: 2},
+              {x: 1, y: 0},
+            ],
+            batteries: [],
+            sensors: [{x: 1, y: 1}],
+            requireLed: true,
+            palette: ['maju', 'belok_kiri', 'belok_kanan', 'baca_sensor', 'nyalakan_led'],
+            starterBlocks: ['maju', 'belok_kiri'],
+            starterCode: '# Level 2: Perhatikan urutan belok kiri dan kanan!\nmaju()\nbelok_kiri()\n',
+            hint: 'Urutan tepat: maju(), belok_kiri(), maju(), baca_sensor(), belok_kanan(), maju(), maju(), nyalakan_led().',
+          },
+          expert: {
+            id: 'expert',
+            kicker: 'Level 3 · Expert',
+            title: 'Debugging Typo Python & Misi Lengkap',
+            goal: 'Perbaiki typo pada kode Python di bawah (editor mendeteksi typo otomatis!), pindai sensor di A1, ambil baterai di C1, lalu nyalakan LED di Finish (D1).',
+            defaultMode: 'python',
+            cols: 4,
+            rows: 3,
+            start: {x: 0, y: 2, dir: 0},
+            finish: {x: 3, y: 0},
+            obstacles: [
+              {x: 1, y: 2},
+              {x: 1, y: 1},
+            ],
+            batteries: [{x: 2, y: 0}],
+            sensors: [{x: 0, y: 0}],
+            requireLed: true,
+            palette: ['maju', 'belok_kiri', 'belok_kanan', 'baca_sensor', 'ambil_baterai', 'nyalakan_led'],
+            starterBlocks: [
+              'maju',
+              'maju',
+              'baca_sensor',
+              'belok_kanan',
+              'maju',
+              'maju',
+              'ambil_baterai',
+              'maju',
+              'nyalakan_led',
+            ],
+            // Kode awal sengaja memiliki 3 typo realistis siswa agar langsung terlihat deteksi real-time
+            starterCode:
+              '# Perbaiki 3 typo yang terdeteksi editor lalu klik Jalankan!\nmaj()\nmaju()\nbaca_sensor()\nbelok_kanan\nmaju()\nmaju()\nambil_baterai()\nmaju()\nnyalakan_lde()',
+            hint: 'Perbaiki: maj() -> maju(), belok_kanan -> belok_kanan(), dan nyalakan_lde() -> nyalakan_led().',
+          },
+        };
+
+        /* =================================================================
+         * STATE & PERSISTENSI LOCALSTORAGE
+         * ================================================================= */
+        function loadSaved() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') return parsed;
+            }
+          } catch (e) {}
+          return null;
+        }
+
+        var saved = loadSaved() || {};
+        var state = {
+          activeTab: 'beginner',
+          modeByLevel: {
+            beginner: (saved.modeByLevel && saved.modeByLevel.beginner) || 'blocks',
+            intermediate: (saved.modeByLevel && saved.modeByLevel.intermediate) || 'blocks',
+            expert: (saved.modeByLevel && saved.modeByLevel.expert) || 'python',
+          },
+          blocksByLevel: {
+            beginner:
+              saved.blocksByLevel && Array.isArray(saved.blocksByLevel.beginner)
+                ? saved.blocksByLevel.beginner
+                : LEVELS.beginner.starterBlocks.slice(),
+            intermediate:
+              saved.blocksByLevel && Array.isArray(saved.blocksByLevel.intermediate)
+                ? saved.blocksByLevel.intermediate
+                : LEVELS.intermediate.starterBlocks.slice(),
+            expert:
+              saved.blocksByLevel && Array.isArray(saved.blocksByLevel.expert)
+                ? saved.blocksByLevel.expert
+                : LEVELS.expert.starterBlocks.slice(),
+          },
+          codeByLevel: {
+            beginner:
+              saved.codeByLevel && typeof saved.codeByLevel.beginner === 'string'
+                ? saved.codeByLevel.beginner
+                : LEVELS.beginner.starterCode,
+            intermediate:
+              saved.codeByLevel && typeof saved.codeByLevel.intermediate === 'string'
+                ? saved.codeByLevel.intermediate
+                : LEVELS.intermediate.starterCode,
+            expert:
+              saved.codeByLevel && typeof saved.codeByLevel.expert === 'string'
+                ? saved.codeByLevel.expert
+                : LEVELS.expert.starterCode,
+          },
+          completed: saved.completed || {beginner: false, intermediate: false, expert: false},
+          completedDates: saved.completedDates || {},
+          studentName: saved.studentName || '',
+          groupId: saved.groupId || '1',
+          certId: saved.certId || '',
+        };
+
+        var sim = {
+          x: 0,
+          y: 1,
+          dir: 1,
+          ledOn: false,
+          collectedBatteries: {},
+          scannedSensors: {},
+          running: false,
+          stepIndex: 0,
+          program: [],
+          timer: null,
+          activeLine: -1,
+          bump: false,
+        };
+
+        var audioState = {
+          playing: false,
+          paused: false,
+          timer: null,
+          startedAt: 0,
+          elapsedMs: 0,
+          estDurationMs: 30000,
+        };
+
+        var toastTimer = null;
+
+        function persist() {
+          try {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({
+                modeByLevel: state.modeByLevel,
+                blocksByLevel: state.blocksByLevel,
+                codeByLevel: state.codeByLevel,
+                completed: state.completed,
+                completedDates: state.completedDates,
+                studentName: state.studentName,
+                groupId: state.groupId,
+                certId: state.certId,
+              })
+            );
+          } catch (e) {}
+        }
+
+        function escapeHTML(str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+          var el = document.getElementById('toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.hidden = true;
+          }, 2800);
+        }
+
+        function currentLevel() {
+          return LEVELS[state.activeTab] || LEVELS.beginner;
+        }
+
+        function isAllDone() {
+          return !!(
+            state.completed.beginner &&
+            state.completed.intermediate &&
+            state.completed.expert
+          );
+        }
+
+        function formatCoord(x, y) {
+          return COLS[x] + (y + 1);
+        }
+
+        function coordKey(x, y) {
+          return x + ',' + y;
+        }
+
+        /* =================================================================
+         * TEMA TERANG / GELAP
+         * ================================================================= */
+        function syncThemeUI() {
+          var isDark = document.documentElement.classList.contains('dark');
+          document.getElementById('theme-label').textContent = isDark ? 'Terang' : 'Gelap';
+          document
+            .getElementById('btn-theme-toggle')
+            .setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+        }
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeUI();
+        });
+
+        /* =================================================================
+         * AUDIO NARASI 30 DETIK (Web Speech API)
+         * ================================================================= */
+        function setupAudioNarration() {
+          var scriptEl = document.getElementById('audio-script-text');
+          var statusEl = document.getElementById('audio-status');
+          var playBtn = document.getElementById('btn-audio-play');
+          var playLabel = document.getElementById('audio-play-label');
+          var pauseBtn = document.getElementById('btn-audio-pause');
+          var stopBtn = document.getElementById('btn-audio-stop');
+          var rateEl = document.getElementById('audio-rate');
+          var fillEl = document.getElementById('audio-progress-fill');
+
+          scriptEl.textContent = NARRATION_SCRIPT;
+
+          var supported =
+            'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
+
+          if (!supported) {
+            statusEl.textContent =
+              'Browser ini belum mendukung Web Speech API. Silakan buka teks naskah di bawah.';
+            playBtn.disabled = true;
+            return;
+          }
+
+          function pickIndonesianVoice() {
+            var voices = window.speechSynthesis.getVoices() || [];
+            for (var i = 0; i < voices.length; i++) {
+              if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('id') === 0) {
+                return voices[i];
+              }
+            }
+            return null;
+          }
+
+          function stopProgressTimer() {
+            if (audioState.timer) {
+              clearInterval(audioState.timer);
+              audioState.timer = null;
+            }
+          }
+
+          function startProgressTimer() {
+            stopProgressTimer();
+            audioState.startedAt = Date.now();
+            audioState.timer = setInterval(function () {
+              var elapsed = audioState.elapsedMs + (Date.now() - audioState.startedAt);
+              var pct = Math.min(99, Math.round((elapsed / audioState.estDurationMs) * 100));
+              fillEl.style.width = pct + '%';
+            }, 150);
+          }
+
+          function resetAudioUI(msg) {
+            stopProgressTimer();
+            audioState.playing = false;
+            audioState.paused = false;
+            audioState.elapsedMs = 0;
+            playLabel.textContent = 'Putar Narasi';
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = 'Jeda';
+            stopBtn.disabled = true;
+            fillEl.style.width = '0%';
+            if (msg) statusEl.textContent = msg;
+          }
+
+          function speakNow() {
+            window.speechSynthesis.cancel();
+            var rate = parseFloat(rateEl.value) || 1;
+            var utter = new SpeechSynthesisUtterance(NARRATION_SCRIPT);
+            utter.lang = 'id-ID';
+            utter.rate = rate;
+            utter.pitch = 1;
+            var idVoice = pickIndonesianVoice();
+            if (idVoice) utter.voice = idVoice;
+
+            audioState.estDurationMs = Math.round(30000 / rate);
+            audioState.elapsedMs = 0;
+            audioState.playing = true;
+            audioState.paused = false;
+
+            utter.onstart = function () {
+              statusEl.textContent = 'Sedang memutar narasi 30 detik...';
+              playLabel.textContent = 'Memutar...';
+              pauseBtn.disabled = false;
+              stopBtn.disabled = false;
+              startProgressTimer();
+            };
+
+            utter.onend = function () {
+              stopProgressTimer();
+              fillEl.style.width = '100%';
+              statusEl.textContent = 'Narasi selesai. Selamat mengerjakan LKPD!';
+              playLabel.textContent = 'Putar Ulang';
+              pauseBtn.disabled = true;
+              pauseBtn.textContent = 'Jeda';
+              stopBtn.disabled = false;
+              audioState.playing = false;
+              audioState.paused = false;
+              audioState.elapsedMs = 0;
+            };
+
+            utter.onerror = function () {
+              resetAudioUI('Narasi dihentikan. Klik Putar Narasi untuk mencoba lagi.');
+            };
+
+            window.speechSynthesis.speak(utter);
+          }
+
+          playBtn.addEventListener('click', function () {
+            if (audioState.paused) {
+              window.speechSynthesis.resume();
+              audioState.paused = false;
+              statusEl.textContent = 'Melanjutkan narasi...';
+              pauseBtn.textContent = 'Jeda';
+              startProgressTimer();
+              return;
+            }
+            speakNow();
+          });
+
+          pauseBtn.addEventListener('click', function () {
+            if (!audioState.playing) return;
+            if (!audioState.paused) {
+              window.speechSynthesis.pause();
+              audioState.paused = true;
+              audioState.elapsedMs += Date.now() - audioState.startedAt;
+              stopProgressTimer();
+              pauseBtn.textContent = 'Lanjut';
+              statusEl.textContent = 'Narasi dijeda.';
+            } else {
+              window.speechSynthesis.resume();
+              audioState.paused = false;
+              pauseBtn.textContent = 'Jeda';
+              statusEl.textContent = 'Melanjutkan narasi...';
+              startProgressTimer();
+            }
+          });
+
+          stopBtn.addEventListener('click', function () {
+            window.speechSynthesis.cancel();
+            resetAudioUI('Narasi direset. Siap diputar kembali.');
+          });
+
+          window.addEventListener('beforeunload', function () {
+            window.speechSynthesis.cancel();
+          });
+        }
+
+        /* =================================================================
+         * IDENTITAS SISWA & KELOMPOK
+         * ================================================================= */
+        function setupIdentity() {
+          var nameInput = document.getElementById('student-name');
+          var groupSelect = document.getElementById('student-group');
+
+          nameInput.value = state.studentName;
+          groupSelect.value = state.groupId;
+
+          nameInput.addEventListener('input', function () {
+            state.studentName = nameInput.value.trim();
+            persist();
+            if (state.activeTab === 'piagam' && isAllDone()) renderCertificate();
+          });
+
+          groupSelect.addEventListener('change', function () {
+            state.groupId = groupSelect.value;
+            persist();
+            if (state.activeTab === 'piagam' && isAllDone()) renderCertificate();
+          });
+        }
+
+        /* =================================================================
+         * ANALISIS KODE PYTHON & DETEKSI TYPO REAL-TIME
+         * ================================================================= */
+        function levenshtein(a, b) {
+          var m = a.length;
+          var n = b.length;
+          var dp = [];
+          var i, j;
+          for (i = 0; i <= m; i++) {
+            dp[i] = [i];
+          }
+          for (j = 0; j <= n; j++) {
+            dp[0][j] = j;
+          }
+          for (i = 1; i <= m; i++) {
+            for (j = 1; j <= n; j++) {
+              var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+              dp[i][j] = Math.min(
+                dp[i - 1][j] + 1,
+                dp[i][j - 1] + 1,
+                dp[i - 1][j - 1] + cost
+              );
+            }
+          }
+          return dp[m][n];
+        }
+
+        function findClosestCommand(word) {
+          var lower = word.toLowerCase();
+          var best = null;
+          var bestDist = Infinity;
+          var pool = VALID_FN_NAMES.concat(['print']);
+          for (var i = 0; i < pool.length; i++) {
+            var cand = pool[i];
+            var d = levenshtein(lower, cand);
+            if (d < bestDist) {
+              bestDist = d;
+              best = cand;
+            }
+          }
+          // Anggap cocok jika cukup mirip
+          if (best && (bestDist <= 3 || (best.length >= 6 && bestDist <= 4))) {
+            return best;
+          }
+          return null;
+        }
+
+        function analyzePythonCode(rawCode) {
+          var lines = rawCode.split('\n');
+          var issues = [];
+          var commands = [];
+
+          for (var i = 0; i < lines.length; i++) {
+            var lineNo = i + 1;
+            var orig = lines[i];
+            var trimmed = orig.trim();
+
+            if (!trimmed || trimmed.charAt(0) === '#') continue;
+
+            // Cek titik koma ala C/Java
+            if (trimmed.slice(-1) === ';') {
+              issues.push({
+                line: lineNo,
+                severity: 'info',
+                message: 'Titik koma (;) tidak diperlukan di Python.',
+                fixText: trimmed.slice(0, -1).trim(),
+              });
+              trimmed = trimmed.slice(0, -1).trim();
+            }
+
+            // Cek print(...)
+            if (/^print\b/i.test(trimmed)) {
+              if (/^Print\b/.test(trimmed)) {
+                issues.push({
+                  line: lineNo,
+                  severity: 'error',
+                  message: 'Gunakan huruf kecil untuk fungsi print().',
+                  fixText: trimmed.replace(/^Print/, 'print'),
+                });
+                continue;
+              }
+              var pm = trimmed.match(/^print\s*\((.*)\)$/);
+              if (!pm) {
+                issues.push({
+                  line: lineNo,
+                  severity: 'error',
+                  message: 'Format print() belum lengkap. Contoh: print("Halo!")',
+                  fixText: null,
+                });
+                continue;
+              }
+              var inner = pm[1].trim();
+              if (
+                (inner.charAt(0) === '"' && inner.slice(-1) !== '"') ||
+                (inner.charAt(0) === "'" && inner.slice(-1) !== "'")
+              ) {
+                issues.push({
+                  line: lineNo,
+                  severity: 'error',
+                  message: 'Tanda kutip pada teks di dalam print() belum ditutup.',
+                  fixText: null,
+                });
+                continue;
+              }
+              commands.push({line: lineNo, cmd: 'print', arg: inner.replace(/^["']|["']$/g, '')});
+              continue;
+            }
+
+            // Cek fungsi tanpa tanda kurung sama sekali
+            var bareMatch = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)$/);
+            if (bareMatch) {
+              var word = bareMatch[1];
+              var lower = word.toLowerCase();
+              if (COMMANDS[lower]) {
+                issues.push({
+                  line: lineNo,
+                  severity: 'error',
+                  message:
+                    word !== lower
+                      ? 'Python peka huruf kecil & butuh () — maksud kamu ' + lower + '()?'
+                      : 'Jangan lupa tanda kurung () setelah ' + lower + '.',
+                  fixText: lower + '()',
+                });
+              } else {
+                var guessBare = findClosestCommand(word);
+                issues.push({
+                  line: lineNo,
+                  severity: 'error',
+                  message: guessBare
+                    ? 'Typo "' + word + '". Maksud kamu ' + guessBare + '()?'
+                    : 'Perintah "' + word + '" tidak dikenali.',
+                  fixText: guessBare ? guessBare + '()' : null,
+                });
+              }
+              continue;
+            }
+
+            // Cek tanda kurung buka tanpa tutup
+            var openParenMatch = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*$/);
+            if (openParenMatch) {
+              var opName = openParenMatch[1];
+              var guessOp = COMMANDS[opName.toLowerCase()]
+                ? opName.toLowerCase()
+                : findClosestCommand(opName);
+              issues.push({
+                line: lineNo,
+                severity: 'error',
+                message:
+                  'Tanda kurung tutup ) belum ada' +
+                  (guessOp ? '. Maksud kamu ' + guessOp + '()?' : '.'),
+                fixText: guessOp ? guessOp + '()' : opName + '()',
+              });
+              continue;
+            }
+
+            // Cek panggilan fungsi lengkap nama()
+            var callMatch = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*(.*?)\s*\)$/);
+            if (callMatch) {
+              var fnName = callMatch[1];
+              var fnLower = fnName.toLowerCase();
+              var arg = callMatch[2];
+
+              if (COMMANDS[fnLower]) {
+                if (fnName !== fnLower) {
+                  issues.push({
+                    line: lineNo,
+                    severity: 'error',
+                    message:
+                      'Huruf besar terdeteksi pada "' +
+                      fnName +
+                      '()". Gunakan huruf kecil: ' +
+                      fnLower +
+                      '().',
+                    fixText: fnLower + '()',
+                  });
+                } else if (arg) {
+                  issues.push({
+                    line: lineNo,
+                    severity: 'info',
+                    message: 'Perintah ' + fnLower + '() tidak memerlukan isi di dalam kurung.',
+                    fixText: fnLower + '()',
+                  });
+                } else {
+                  commands.push({line: lineNo, cmd: fnLower});
+                }
+              } else {
+                var guess = findClosestCommand(fnName);
+                issues.push({
+                  line: lineNo,
+                  severity: 'error',
+                  message: guess
+                    ? 'Typo "' + fnName + '()". Maksud kamu ' + guess + '()?'
+                    : 'Perintah "' + fnName + '()" tidak ada di kamus robot.',
+                  fixText: guess ? guess + '()' : null,
+                });
+              }
+              continue;
+            }
+
+            // Baris tidak dikenali
+            issues.push({
+              line: lineNo,
+              severity: 'error',
+              message: 'Sintaks "' + trimmed + '" tidak dikenali. Contoh benar: maju()',
+              fixText: null,
+            });
+          }
+
+          return {lines: lines, issues: issues, commands: commands};
+        }
+
+        function renderEditorDiagnostics() {
+          var editor = document.getElementById('python-editor');
+          var gutter = document.getElementById('editor-gutter');
+          var summary = document.getElementById('lint-summary');
+          var summaryText = document.getElementById('lint-summary-text');
+          var fixAllBtn = document.getElementById('btn-fix-all');
+          var list = document.getElementById('lint-list');
+
+          var code = editor.value;
+          var analysis = analyzePythonCode(code);
+          var errorLineMap = {};
+          var errorCount = 0;
+          var fixableCount = 0;
+
+          analysis.issues.forEach(function (iss) {
+            if (iss.severity === 'error') {
+              errorLineMap[iss.line] = true;
+              errorCount++;
+            }
+            if (iss.fixText) fixableCount++;
+          });
+
+          // Nomor baris di gutter
+          var gutterHTML = [];
+          for (var i = 1; i <= Math.max(1, analysis.lines.length); i++) {
+            var cls = '';
+            if (sim.activeLine === i) cls = 'is-active-line';
+            else if (errorLineMap[i]) cls = 'is-error-line';
+            gutterHTML.push('<div class="' + cls + '">' + i + '</div>');
+          }
+          gutter.innerHTML = gutterHTML.join('');
+
+          if (analysis.commands.length === 0 && errorCount === 0) {
+            summary.className = 'lint-summary is-warn';
+            summaryText.textContent = 'Belum ada perintah. Tambahkan baris seperti maju().';
+            fixAllBtn.hidden = true;
+          } else if (errorCount > 0) {
+            summary.className = 'lint-summary is-err';
+            summaryText.textContent =
+              'Terdeteksi ' +
+              errorCount +
+              ' typo/kesalahan sintaks · ' +
+              analysis.commands.length +
+              ' baris valid';
+            fixAllBtn.hidden = fixableCount === 0;
+          } else if (analysis.issues.length > 0) {
+            summary.className = 'lint-summary is-warn';
+            summaryText.textContent =
+              'Tidak ada typo berat · ' +
+              analysis.issues.length +
+              ' saran kerapian · ' +
+              analysis.commands.length +
+              ' perintah siap jalan';
+            fixAllBtn.hidden = fixableCount === 0;
+          } else {
+            summary.className = 'lint-summary is-ok';
+            summaryText.textContent =
+              'Kode rapi tanpa typo · ' + analysis.commands.length + ' perintah siap dijalankan';
+            fixAllBtn.hidden = true;
+          }
+
+          list.innerHTML = analysis.issues
+            .map(function (iss, idx) {
+              var fixBtn = iss.fixText
+                ? '<button type="button" class="lint-fix-btn" data-fix-idx="' +
+                  idx +
+                  '">Perbaiki ke ' +
+                  escapeHTML(iss.fixText) +
+                  '</button>'
+                : '';
+              return (
+                '<li class="lint-item ' +
+                (iss.severity === 'info' ? 'is-info' : '') +
+                '">' +
+                '<span class="lint-item-msg"><strong>Baris ' +
+                iss.line +
+                ':</strong>' +
+                escapeHTML(iss.message) +
+                '</span>' +
+                fixBtn +
+                '</li>'
+              );
+            })
+            .join('');
+
+          list.onclick = function (e) {
+            var btn = e.target.closest('[data-fix-idx]');
+            if (!btn) return;
+            var idx = parseInt(btn.getAttribute('data-fix-idx'), 10);
+            var iss = analysis.issues[idx];
+            if (!iss || !iss.fixText) return;
+            applyLineFix(iss.line, iss.fixText);
+          };
+
+          fixAllBtn.onclick = function () {
+            var lines = editor.value.split('\n');
+            analysis.issues.forEach(function (iss) {
+              if (iss.fixText && lines[iss.line - 1] !== undefined) {
+                lines[iss.line - 1] = iss.fixText;
+              }
+            });
+            editor.value = lines.join('\n');
+            state.codeByLevel[currentLevel().id] = editor.value;
+            persist();
+            renderEditorDiagnostics();
+            showToast('Semua typo yang terdeteksi berhasil diperbaiki.');
+          };
+
+          return analysis;
+        }
+
+        function applyLineFix(lineNo, newText) {
+          var editor = document.getElementById('python-editor');
+          var lines = editor.value.split('\n');
+          if (lines[lineNo - 1] !== undefined) {
+            lines[lineNo - 1] = newText;
+            editor.value = lines.join('\n');
+            state.codeByLevel[currentLevel().id] = editor.value;
+            persist();
+            renderEditorDiagnostics();
+            showToast('Baris ' + lineNo + ' diperbaiki menjadi ' + newText);
+          }
+        }
+
+        /* =================================================================
+         * RENDER BLOK SCRATCH
+         * ================================================================= */
+        function renderBlocksPaletteAndStack() {
+          var lvl = currentLevel();
+          var palette = document.getElementById('block-palette');
+          var stackArea = document.getElementById('stack-area');
+          var countEl = document.getElementById('stack-count');
+          var blocks = state.blocksByLevel[lvl.id];
+
+          palette.innerHTML = lvl.palette
+            .map(function (key) {
+              var c = COMMANDS[key];
+              return (
+                '<button type="button" class="scratch-block ' +
+                c.cls +
+                '" data-add-block="' +
+                key +
+                '">' +
+                '<span>' +
+                escapeHTML(c.label) +
+                '</span>' +
+                '<code>' +
+                escapeHTML(c.py) +
+                '</code>' +
+                '</button>'
+              );
+            })
+            .join('');
+
+          countEl.textContent = String(blocks.length);
+
+          if (blocks.length === 0) {
+            stackArea.innerHTML =
+              '<p class="stack-empty">Belum ada blok tersusun. Klik blok berwarna di atas untuk mulai menyusun logika.</p>';
+            return;
+          }
+
+          stackArea.innerHTML = blocks
+            .map(function (key, idx) {
+              var c = COMMANDS[key];
+              var isRunning = sim.activeLine === idx + 1;
+              return (
+                '<div class="stack-item ' +
+                (isRunning ? 'is-running' : '') +
+                '">' +
+                '<div class="stack-item-left">' +
+                '<span class="stack-index">' +
+                (idx + 1) +
+                '.</span>' +
+                '<span class="stack-color-bar" style="background:' +
+                c.color +
+                '"></span>' +
+                '<div style="min-width:0">' +
+                '<div class="stack-label">' +
+                escapeHTML(c.label) +
+                '</div>' +
+                '<div class="stack-py">' +
+                escapeHTML(c.py) +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="stack-actions">' +
+                '<button type="button" class="icon-btn" data-move-up="' +
+                idx +
+                '" ' +
+                (idx === 0 ? 'disabled ' : '') +
+                'aria-label="Geser ke atas">↑</button>' +
+                '<button type="button" class="icon-btn" data-move-down="' +
+                idx +
+                '" ' +
+                (idx === blocks.length - 1 ? 'disabled ' : '') +
+                'aria-label="Geser ke bawah">↓</button>' +
+                '<button type="button" class="icon-btn icon-btn-del" data-remove="' +
+                idx +
+                '" aria-label="Hapus blok">×</button>' +
+                '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        function syncBlocksToPythonCode() {
+          var lvl = currentLevel();
+          var blocks = state.blocksByLevel[lvl.id];
+          var header = '# Kode Python dari susunan blok ' + lvl.title;
+          var lines = [header].concat(
+            blocks.map(function (k) {
+              return COMMANDS[k].py;
+            })
+          );
+          state.codeByLevel[lvl.id] = lines.join('\n');
+          document.getElementById('python-editor').value = state.codeByLevel[lvl.id];
+          persist();
+          renderEditorDiagnostics();
+        }
+
+        /* =================================================================
+         * SIMULASI ARENA ROBOT 4 × 3
+         * ================================================================= */
+        function hasItem(list, x, y) {
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].x === x && list[i].y === y) return true;
+          }
+          return false;
+        }
+
+        function resetSimulation(clearLog) {
+          if (sim.timer) {
+            clearTimeout(sim.timer);
+            sim.timer = null;
+          }
+          var lvl = currentLevel();
+          sim.x = lvl.start.x;
+          sim.y = lvl.start.y;
+          sim.dir = lvl.start.dir;
+          sim.ledOn = false;
+          sim.collectedBatteries = {};
+          sim.scannedSensors = {};
+          sim.running = false;
+          sim.stepIndex = 0;
+          sim.program = [];
+          sim.activeLine = -1;
+          sim.bump = false;
+
+          var resultSlot = document.getElementById('level-result-slot');
+          if (resultSlot) {
+            resultSlot.hidden = true;
+            resultSlot.innerHTML = '';
+          }
+
+          if (clearLog !== false) {
+            var logEl = document.getElementById('sim-log');
+            logEl.innerHTML =
+              '<div class="log-entry is-info">Siap dijalankan di ' +
+              escapeHTML(lvl.title) +
+              '. Posisi awal: ' +
+              formatCoord(sim.x, sim.y) +
+              ' menghadap ' +
+              DIRS[sim.dir].name +
+              '.</div>';
+          }
+
+          renderGrid();
+          updateSimStats();
+          if (state.modeByLevel[lvl.id] === 'blocks') renderBlocksPaletteAndStack();
+          else renderEditorDiagnostics();
+        }
+
+        function appendLog(text, type) {
+          var logEl = document.getElementById('sim-log');
+          var div = document.createElement('div');
+          div.className = 'log-entry' + (type ? ' is-' + type : '');
+          div.textContent = text;
+          logEl.appendChild(div);
+          logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function updateSimStats() {
+          var lvl = currentLevel();
+          var collectedCount = Object.keys(sim.collectedBatteries).length;
+          var scannedCount = Object.keys(sim.scannedSensors).length;
+          var totalObj = lvl.batteries.length + lvl.sensors.length + 1; // +1 Finish
+          var atFinish = sim.x === lvl.finish.x && sim.y === lvl.finish.y;
+          var doneObj = collectedCount + scannedCount + (atFinish ? 1 : 0);
+
+          document.getElementById('stat-pos').textContent =
+            formatCoord(sim.x, sim.y) + ' · ' + DIRS[sim.dir].arrow;
+          document.getElementById('stat-obj').textContent = doneObj + '/' + totalObj;
+          document.getElementById('stat-led').textContent = sim.ledOn ? 'Menyala' : 'Mati';
+        }
+
+        function renderGrid() {
+          var lvl = currentLevel();
+          var grid = document.getElementById('sim-grid');
+          var cellsHTML = [];
+
+          for (var y = 0; y < lvl.rows; y++) {
+            for (var x = 0; x < lvl.cols; x++) {
+              var isStart = lvl.start.x === x && lvl.start.y === y;
+              var isFinish = lvl.finish.x === x && lvl.finish.y === y;
+              var isObs = hasItem(lvl.obstacles, x, y);
+              var isBat = hasItem(lvl.batteries, x, y);
+              var isSen = hasItem(lvl.sensors, x, y);
+              var key = coordKey(x, y);
+
+              var classes = ['sim-cell'];
+              if (isObs) classes.push('is-obstacle');
+              if (isStart) classes.push('is-start');
+              if (isFinish) {
+                classes.push('is-finish');
+                if (sim.ledOn && sim.x === x && sim.y === y) classes.push('is-lit');
+              }
+              if (isSen && sim.scannedSensors[key]) classes.push('is-scanning');
+
+              var inner = '<span class="sim-cell-coord">' + formatCoord(x, y) + '</span>';
+
+              if (isObs) {
+                inner +=
+                  '<svg class="sim-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+                  '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>' +
+                  '<span class="cell-label">Rintangan</span>';
+              } else if (isBat) {
+                var got = !!sim.collectedBatteries[key];
+                inner +=
+                  '<svg class="sim-item-icon ' +
+                  (got ? 'is-collected' : '') +
+                  '" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" aria-hidden="true">' +
+                  '<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 2h6v3H9z"/><path d="M12 9v6M9 12h6"/></svg>' +
+                  '<span class="cell-label">' +
+                  (got ? 'Diambil' : 'Baterai') +
+                  '</span>';
+              } else if (isSen) {
+                var scanned = !!sim.scannedSensors[key];
+                inner +=
+                  '<div class="radar-ring"></div>' +
+                  '<svg class="sim-item-icon" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" aria-hidden="true">' +
+                  '<circle cx="12" cy="12" r="3"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg>' +
+                  '<span class="cell-label">' +
+                  (scanned ? 'Terbaca' : 'Sensor') +
+                  '</span>';
+              } else if (isFinish) {
+                inner +=
+                  '<svg class="sim-item-icon" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" aria-hidden="true">' +
+                  '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>' +
+                  '<span class="cell-label">Finish</span>';
+              } else if (isStart) {
+                inner += '<span class="cell-label" style="margin-top:18px;">Start</span>';
+              }
+
+              cellsHTML.push('<div class="' + classes.join(' ') + '">' + inner + '</div>');
+            }
+          }
+
+          var robotTransform = 'translate(' + sim.x * 100 + '%, ' + sim.y * 100 + '%)';
+          var bodyTransform = 'rotate(' + DIRS[sim.dir].deg + 'deg)';
+
+          grid.innerHTML =
+            cellsHTML.join('') +
+            '<div class="sim-robot-layer">' +
+            '<div class="robot-sprite" style="transform:' +
+            robotTransform +
+            '">' +
+            '<div class="robot-body ' +
+            (sim.ledOn ? 'is-led-on ' : '') +
+            (sim.bump ? 'is-bump' : '') +
+            '" style="transform:' +
+            bodyTransform +
+            '">' +
+            '<svg class="robot-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+        }
+
+        function compileCurrentProgram() {
+          var lvl = currentLevel();
+          var mode = state.modeByLevel[lvl.id];
+
+          if (mode === 'blocks') {
+            var blocks = state.blocksByLevel[lvl.id];
+            if (blocks.length === 0) {
+              showToast('Susun minimal 1 blok Scratch terlebih dahulu.');
+              return null;
+            }
+            return blocks.map(function (cmd, idx) {
+              return {line: idx + 1, cmd: cmd};
+            });
+          } else {
+            var analysis = renderEditorDiagnostics();
+            var errors = analysis.issues.filter(function (i) {
+              return i.severity === 'error';
+            });
+            if (errors.length > 0) {
+              appendLog(
+                'Gagal menjalankan: masih ada ' + errors.length + ' typo/kesalahan sintaks.',
+                'err'
+              );
+              showToast('Perbaiki typo yang ditandai sebelum menjalankan simulasi.');
+              return null;
+            }
+            if (analysis.commands.length === 0) {
+              showToast('Tulis minimal 1 perintah Python terlebih dahulu.');
+              return null;
+            }
+            return analysis.commands;
+          }
+        }
+
+        function executeOneInstruction(instr) {
+          var lvl = currentLevel();
+          sim.activeLine = instr.line;
+          sim.bump = false;
+
+          var c = instr.cmd;
+          var key = coordKey(sim.x, sim.y);
+
+          if (c === 'print') {
+            appendLog('[Baris ' + instr.line + '] Output: ' + instr.arg, 'info');
+            return true;
+          }
+
+          if (c === 'maju') {
+            var d = DIRS[sim.dir];
+            var nx = sim.x + d.dx;
+            var ny = sim.y + d.dy;
+            if (nx < 0 || nx >= lvl.cols || ny < 0 || ny >= lvl.rows) {
+              sim.bump = true;
+              appendLog('[Baris ' + instr.line + '] Robot menabrak dinding arena!', 'err');
+              return false;
+            }
+            if (hasItem(lvl.obstacles, nx, ny)) {
+              sim.bump = true;
+              appendLog(
+                '[Baris ' +
+                  instr.line +
+                  '] Robot menabrak rintangan di ' +
+                  formatCoord(nx, ny) +
+                  '!',
+                'err'
+              );
+              return false;
+            }
+            sim.x = nx;
+            sim.y = ny;
+            appendLog(
+              '[Baris ' + instr.line + '] maju() -> Posisi ' + formatCoord(sim.x, sim.y)
+            );
+            return true;
+          }
+
+          if (c === 'belok_kiri') {
+            sim.dir = (sim.dir + 3) % 4;
+            appendLog(
+              '[Baris ' + instr.line + '] belok_kiri() -> Hadap ' + DIRS[sim.dir].name
+            );
+            return true;
+          }
+
+          if (c === 'belok_kanan') {
+            sim.dir = (sim.dir + 1) % 4;
+            appendLog(
+              '[Baris ' + instr.line + '] belok_kanan() -> Hadap ' + DIRS[sim.dir].name
+            );
+            return true;
+          }
+
+          if (c === 'ambil_baterai') {
+            if (!hasItem(lvl.batteries, sim.x, sim.y)) {
+              appendLog(
+                '[Baris ' + instr.line + '] Tidak ada baterai di ' + formatCoord(sim.x, sim.y) + '.',
+                'err'
+              );
+              return false;
+            }
+            sim.collectedBatteries[key] = true;
+            appendLog('[Baris ' + instr.line + '] ambil_baterai() -> Baterai berhasil diambil!', 'ok');
+            return true;
+          }
+
+          if (c === 'baca_sensor') {
+            if (!hasItem(lvl.sensors, sim.x, sim.y)) {
+              appendLog(
+                '[Baris ' + instr.line + '] Tidak ada stasiun sensor di ' + formatCoord(sim.x, sim.y) + '.',
+                'err'
+              );
+              return false;
+            }
+            sim.scannedSensors[key] = true;
+            appendLog('[Baris ' + instr.line + '] baca_sensor() -> Jarak aman, jalur terbuka!', 'ok');
+            return true;
+          }
+
+          if (c === 'nyalakan_led') {
+            sim.ledOn = true;
+            appendLog('[Baris ' + instr.line + '] nyalakan_led() -> LED hijau menyala!', 'ok');
+            return true;
+          }
+
+          return true;
+        }
+
+        function evaluateLevelFinish() {
+          var lvl = currentLevel();
+          var atFinish = sim.x === lvl.finish.x && sim.y === lvl.finish.y;
+          var allBat = Object.keys(sim.collectedBatteries).length === lvl.batteries.length;
+          var allSen = Object.keys(sim.scannedSensors).length === lvl.sensors.length;
+          var ledOk = !lvl.requireLed || sim.ledOn;
+
+          if (atFinish && allBat && allSen && ledOk) {
+            appendLog('MISI SELESAI! Urutan logika kamu tepat.', 'ok');
+            if (!state.completed[lvl.id]) {
+              state.completed[lvl.id] = true;
+              state.completedDates[lvl.id] = new Date().toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              });
+              if (isAllDone() && !state.certId) {
+                state.certId =
+                  'RBT-P01-K' +
+                  state.groupId +
+                  '-' +
+                  String(Date.now()).slice(-6);
+              }
+              persist();
+            }
+            updateOverallProgress();
+            renderLevelSuccessBox();
+            showToast('Hebat! ' + lvl.title + ' berhasil diselesaikan.');
+          } else {
+            var missing = [];
+            if (!allSen) missing.push('baca sensor di stasiun sensor');
+            if (!allBat) missing.push('ambil baterai');
+            if (!atFinish) missing.push('capai kotak Finish (' + formatCoord(lvl.finish.x, lvl.finish.y) + ')');
+            if (!ledOk) missing.push('nyalakan LED hijau');
+            appendLog('Belum tuntas. Yang masih kurang: ' + missing.join(', ') + '.', 'err');
+          }
+        }
+
+        function renderLevelSuccessBox() {
+          var lvl = currentLevel();
+          var slot = document.getElementById('level-result-slot');
+          var nextTab =
+            lvl.id === 'beginner'
+              ? 'intermediate'
+              : lvl.id === 'intermediate'
+                ? 'expert'
+                : 'piagam';
+          var nextLabel =
+            nextTab === 'piagam'
+              ? isAllDone()
+                ? 'Buka Piagam Otomatis'
+                : 'Lihat Status Piagam'
+              : 'Lanjut ke ' + LEVELS[nextTab].kicker.split('·')[1].trim();
+
+          slot.hidden = false;
+          slot.innerHTML =
+            '<div class="level-result-box">' +
+            '<div>' +
+            '<strong>' +
+            escapeHTML(lvl.kicker) +
+            ' Tuntas!</strong>' +
+            '<p>Semua target berhasil dicapai dengan urutan perintah yang benar.</p>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-next-level">' +
+            escapeHTML(nextLabel) +
+            '</button>' +
+            '</div>';
+
+          document.getElementById('btn-next-level').addEventListener('click', function () {
+            switchTab(nextTab);
+          });
+        }
+
+        function runFullSimulation() {
+          resetSimulation(true);
+          var program = compileCurrentProgram();
+          if (!program) return;
+
+          sim.program = program;
+          sim.running = true;
+          sim.stepIndex = 0;
+
+          var speed = parseInt(document.getElementById('sim-speed').value, 10) || 420;
+
+          function tick() {
+            if (!sim.running) return;
+            if (sim.stepIndex >= sim.program.length) {
+              sim.running = false;
+              sim.activeLine = -1;
+              renderGrid();
+              updateSimStats();
+              if (state.modeByLevel[currentLevel().id] === 'blocks') renderBlocksPaletteAndStack();
+              else renderEditorDiagnostics();
+              evaluateLevelFinish();
+              return;
+            }
+
+            var instr = sim.program[sim.stepIndex++];
+            var ok = executeOneInstruction(instr);
+            renderGrid();
+            updateSimStats();
+            if (state.modeByLevel[currentLevel().id] === 'blocks') renderBlocksPaletteAndStack();
+            else renderEditorDiagnostics();
+
+            if (!ok) {
+              sim.running = false;
+              return;
+            }
+
+            sim.timer = setTimeout(tick, speed);
+          }
+
+          tick();
+        }
+
+        function stepSimulation() {
+          if (sim.running) return;
+          if (sim.program.length === 0 || sim.stepIndex === 0) {
+            resetSimulation(true);
+            var prog = compileCurrentProgram();
+            if (!prog) return;
+            sim.program = prog;
+          }
+
+          if (sim.stepIndex >= sim.program.length) {
+            evaluateLevelFinish();
+            return;
+          }
+
+          var instr = sim.program[sim.stepIndex++];
+          var ok = executeOneInstruction(instr);
+          renderGrid();
+          updateSimStats();
+          if (state.modeByLevel[currentLevel().id] === 'blocks') renderBlocksPaletteAndStack();
+          else renderEditorDiagnostics();
+
+          if (ok && sim.stepIndex >= sim.program.length) {
+            evaluateLevelFinish();
+          }
+        }
+
+        /* =================================================================
+         * PROGRES & PIAGAM OTOMATIS
+         * ================================================================= */
+        function updateOverallProgress() {
+          var count =
+            (state.completed.beginner ? 1 : 0) +
+            (state.completed.intermediate ? 1 : 0) +
+            (state.completed.expert ? 1 : 0);
+          var pct = Math.round((count / 3) * 100);
+
+          document.getElementById('overall-level-count').textContent = count + '/3 selesai';
+          document.getElementById('overall-level-bar').setAttribute('aria-valuenow', String(pct));
+          document.getElementById('overall-level-fill').style.width = pct + '%';
+
+          document.getElementById('overall-level-note').textContent =
+            count === 3
+              ? 'Piagam otomatis sudah siap dicetak!'
+              : 'Selesaikan semua level untuk membuka piagam.';
+
+          ['beginner', 'intermediate', 'expert'].forEach(function (id) {
+            var tabBtn = document.querySelector('[data-tab="' + id + '"]');
+            var statusEl = document.getElementById('tab-status-' + id);
+            var done = !!state.completed[id];
+            tabBtn.classList.toggle('is-done', done);
+            statusEl.textContent = done ? 'Selesai' : 'Belum';
+          });
+
+          var certTab = document.querySelector('[data-tab="piagam"]');
+          var certStatus = document.getElementById('tab-status-piagam');
+          var unlocked = isAllDone();
+          certTab.classList.toggle('is-done', unlocked);
+          certStatus.textContent = unlocked ? 'Siap' : 'Terkunci';
+        }
+
+        function buildCertificateInnerHTML() {
+          var student = state.studentName || 'Peserta Ekskul Robotika';
+          var groupLabel = 'Kelompok ' + state.groupId + ' (Kit Arduino Uno #' + state.groupId + ')';
+          var dateText = new Date().toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          });
+          var ks = SCHOOL_INFO.pejabat.kepalaSekolah;
+          var pb = SCHOOL_INFO.pejabat.pembina;
+          var certId = state.certId || 'RBT-P01-K' + state.groupId + '-0001';
+
+          return (
+            '<p class="cert-school">' +
+            escapeHTML(SCHOOL_INFO.nama.toUpperCase()) +
+            ' · ' +
+            escapeHTML(SCHOOL_INFO.ekskul.toUpperCase()) +
+            '</p>' +
+            '<h2 class="cert-title">Piagam Penyelesaian</h2>' +
+            '<p class="cert-subtitle">Diberikan atas keberhasilan menuntaskan LKPD Interaktif Pertemuan 1 (Logika Urutan: Scratch ke Python) kepada:</p>' +
+            '<p class="cert-group-name">' +
+            escapeHTML(student) +
+            '</p>' +
+            '<p class="cert-subtitle">' +
+            escapeHTML(groupLabel) +
+            '</p>' +
+            '<div class="cert-level-grid">' +
+            '<span>Beginner: Tuntas</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span>Intermediate: Tuntas</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span>Expert: Tuntas</span>' +
+            '</div>' +
+            '<p style="color:#475569;font-size:0.9rem;margin-bottom:8px;">Diterbitkan pada ' +
+            escapeHTML(dateText) +
+            '</p>' +
+            '<div class="cert-sigs">' +
+            '<div>' +
+            '<p>' +
+            escapeHTML(ks.label) +
+            '<br /><strong>' +
+            escapeHTML(ks.jabatan) +
+            '</strong></p>' +
+            '<div class="space"></div>' +
+            '<p><strong>' +
+            escapeHTML(ks.nama) +
+            '</strong><br />' +
+            escapeHTML(ks.nip) +
+            '</p>' +
+            '</div>' +
+            '<div>' +
+            '<p>' +
+            escapeHTML(pb.label) +
+            '<br /><strong>' +
+            escapeHTML(pb.jabatan) +
+            '</strong></p>' +
+            '<div class="space"></div>' +
+            '<p><strong>' +
+            escapeHTML(pb.nama) +
+            '</strong><br />' +
+            escapeHTML(pb.nip) +
+            '</p>' +
+            '</div>' +
+            '</div>' +
+            '<p class="cert-id-line">Nomor Dokumen: ' +
+            escapeHTML(certId) +
+            '</p>'
+          );
+        }
+
+        function renderCertificate() {
+          var locked = document.getElementById('cert-locked-view');
+          var unlocked = document.getElementById('cert-unlocked-view');
+
+          if (!isAllDone()) {
+            locked.hidden = false;
+            unlocked.hidden = true;
+            document.getElementById('cert-checklist').innerHTML =
+              '<span class="' +
+              (state.completed.beginner ? 'is-done' : '') +
+              '">Beginner: ' +
+              (state.completed.beginner ? 'Selesai' : 'Belum') +
+              '</span>' +
+              '<span class="' +
+              (state.completed.intermediate ? 'is-done' : '') +
+              '">Intermediate: ' +
+              (state.completed.intermediate ? 'Selesai' : 'Belum') +
+              '</span>' +
+              '<span class="' +
+              (state.completed.expert ? 'is-done' : '') +
+              '">Expert: ' +
+              (state.completed.expert ? 'Selesai' : 'Belum') +
+              '</span>';
+            return;
+          }
+
+          locked.hidden = true;
+          unlocked.hidden = false;
+          document.getElementById('certificate-sheet').innerHTML = buildCertificateInnerHTML();
+        }
+
+        function downloadCertificateHTML() {
+          var html =
+            '<!doctype html><html lang="id"><head><meta charset="UTF-8" />' +
+            '<title>Piagam LKPD 1 - ' +
+            escapeHTML(state.studentName || 'Peserta') +
+            '</title>' +
+            '<style>' +
+            '@page{size:A4 landscape;margin:14mm;}' +
+            'body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#0f172a;margin:20px;}' +
+            '.certificate-sheet{border:6px double #0284c7;border-radius:6px;padding:38px 44px;text-align:center;}' +
+            '.cert-school{font-size:12px;color:#0369a1;font-weight:bold;letter-spacing:0.06em;margin:0 0 8px;}' +
+            '.cert-title{font-size:34px;margin:0 0 10px;}' +
+            '.cert-subtitle{color:#475569;margin:0 0 14px;font-size:14px;}' +
+            '.cert-group-name{font-size:28px;color:#0284c7;font-weight:bold;margin:8px 0;}' +
+            '.cert-level-grid{margin:16px 0;font-weight:bold;font-size:14px;}' +
+            '.cert-level-grid span{margin:0 6px;}' +
+            '.cert-sigs{display:flex;justify-content:space-between;max-width:680px;margin:32px auto 0;text-align:left;font-size:13px;}' +
+            '.cert-sigs .space{height:56px;}' +
+            '.cert-id-line{margin-top:20px;font-size:11px;color:#64748b;}' +
+            '.no-print{text-align:right;margin-bottom:14px;}' +
+            '.no-print button{padding:8px 16px;background:#0284c7;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:bold;}' +
+            '@media print{.no-print{display:none;}body{margin:0;}}' +
+            '</style></head><body>' +
+            '<div class="no-print"><button onclick="window.print()">Cetak / Simpan PDF</button></div>' +
+            '<div class="certificate-sheet">' +
+            buildCertificateInnerHTML() +
+            '</div></body></html>';
+
+          var blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'Piagam-LKPD1-Robotika-SMPN1-Manonjaya.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+          showToast('Piagam HTML siap cetak berhasil diunduh.');
+        }
+
+        function syncToPortalTracker() {
+          try {
+            var raw = localStorage.getItem(TRACKER_KEY);
+            var prog = raw ? JSON.parse(raw) : {};
+            prog['g' + state.groupId + '_p1'] = true;
+            localStorage.setItem(TRACKER_KEY, JSON.stringify(prog));
+            showToast('Pertemuan 1 untuk Kelompok ' + state.groupId + ' ditandai selesai di portal utama.');
+          } catch (e) {
+            showToast('Tidak dapat memperbarui tracker portal.');
+          }
+        }
+
+        /* =================================================================
+         * PERPINDAHAN TAB LEVEL & MODE EDITOR
+         * ================================================================= */
+        function switchMode(mode) {
+          var lvl = currentLevel();
+          state.modeByLevel[lvl.id] = mode;
+          persist();
+
+          var blockBtn = document.getElementById('btn-mode-blocks');
+          var pyBtn = document.getElementById('btn-mode-python');
+          var blockView = document.getElementById('view-blocks');
+          var pyView = document.getElementById('view-python');
+          var hint = document.getElementById('editor-hint');
+
+          blockBtn.classList.toggle('is-active', mode === 'blocks');
+          blockBtn.setAttribute('aria-selected', String(mode === 'blocks'));
+          pyBtn.classList.toggle('is-active', mode === 'python');
+          pyBtn.setAttribute('aria-selected', String(mode === 'python'));
+
+          blockView.hidden = mode !== 'blocks';
+          pyView.hidden = mode !== 'python';
+
+          if (mode === 'blocks') {
+            hint.textContent = 'Klik blok Scratch untuk menambahkan urutan perintah.';
+            renderBlocksPaletteAndStack();
+          } else {
+            hint.textContent = 'Ketik kode Python — typo terdeteksi otomatis setiap ketikan.';
+            document.getElementById('python-editor').value = state.codeByLevel[lvl.id];
+            renderEditorDiagnostics();
+          }
+        }
+
+        function switchTab(tabId) {
+          if (sim.timer) {
+            clearTimeout(sim.timer);
+            sim.timer = null;
+          }
+          sim.running = false;
+          state.activeTab = tabId;
+
+          document.querySelectorAll('.level-tab').forEach(function (btn) {
+            var active = btn.getAttribute('data-tab') === tabId;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+
+          var ws = document.getElementById('workspace-wrap');
+          var cert = document.getElementById('certificate-section');
+
+          if (tabId === 'piagam') {
+            ws.hidden = true;
+            cert.hidden = false;
+            renderCertificate();
+            return;
+          }
+
+          ws.hidden = false;
+          cert.hidden = true;
+
+          var lvl = LEVELS[tabId];
+          document.getElementById('mission-kicker').textContent = lvl.kicker;
+          document.getElementById('mission-title').textContent = lvl.title;
+          document.getElementById('mission-goal').textContent = lvl.goal;
+          document.getElementById('sim-subtitle').textContent =
+            'Posisi awal: ' +
+            formatCoord(lvl.start.x, lvl.start.y) +
+            ' menghadap ' +
+            DIRS[lvl.start.dir].name +
+            ' (' +
+            DIRS[lvl.start.dir].arrow +
+            ')';
+
+          var legendItems = ['Start: ' + formatCoord(lvl.start.x, lvl.start.y)];
+          if (lvl.sensors.length) {
+            legendItems.push('Sensor: ' + formatCoord(lvl.sensors[0].x, lvl.sensors[0].y));
+          }
+          if (lvl.batteries.length) {
+            legendItems.push('Baterai: ' + formatCoord(lvl.batteries[0].x, lvl.batteries[0].y));
+          }
+          legendItems.push('Finish: ' + formatCoord(lvl.finish.x, lvl.finish.y));
+          document.getElementById('mission-legend').innerHTML = legendItems
+            .map(function (t) {
+              return '<span>' + escapeHTML(t) + '</span>';
+            })
+            .join('<span aria-hidden="true">·</span>');
+
+          switchMode(state.modeByLevel[lvl.id]);
+          resetSimulation(true);
+          if (state.completed[lvl.id]) {
+            renderLevelSuccessBox();
+          }
+        }
+
+        /* =================================================================
+         * EVENT HANDLERS
+         * ================================================================= */
+        function bindEvents() {
+          document.querySelectorAll('.level-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              switchTab(btn.getAttribute('data-tab'));
+            });
+          });
+
+          document.getElementById('btn-mode-blocks').addEventListener('click', function () {
+            switchMode('blocks');
+          });
+          document.getElementById('btn-mode-python').addEventListener('click', function () {
+            switchMode('python');
+          });
+
+          // Tambah blok Scratch
+          document.getElementById('block-palette').addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-add-block]');
+            if (!btn) return;
+            var lvl = currentLevel();
+            state.blocksByLevel[lvl.id].push(btn.getAttribute('data-add-block'));
+            persist();
+            renderBlocksPaletteAndStack();
+          });
+
+          // Atur urutan / hapus blok Scratch
+          document.getElementById('stack-area').addEventListener('click', function (e) {
+            var lvl = currentLevel();
+            var list = state.blocksByLevel[lvl.id];
+
+            var up = e.target.closest('[data-move-up]');
+            if (up) {
+              var i = parseInt(up.getAttribute('data-move-up'), 10);
+              if (i > 0) {
+                var tmp = list[i - 1];
+                list[i - 1] = list[i];
+                list[i] = tmp;
+                persist();
+                renderBlocksPaletteAndStack();
+              }
+              return;
+            }
+
+            var down = e.target.closest('[data-move-down]');
+            if (down) {
+              var j = parseInt(down.getAttribute('data-move-down'), 10);
+              if (j < list.length - 1) {
+                var tmp2 = list[j + 1];
+                list[j + 1] = list[j];
+                list[j] = tmp2;
+                persist();
+                renderBlocksPaletteAndStack();
+              }
+              return;
+            }
+
+            var rem = e.target.closest('[data-remove]');
+            if (rem) {
+              var k = parseInt(rem.getAttribute('data-remove'), 10);
+              list.splice(k, 1);
+              persist();
+              renderBlocksPaletteAndStack();
+            }
+          });
+
+          document.getElementById('btn-clear-blocks').addEventListener('click', function () {
+            state.blocksByLevel[currentLevel().id] = [];
+            persist();
+            renderBlocksPaletteAndStack();
+            showToast('Susunan blok dikosongkan.');
+          });
+
+          document.getElementById('btn-sync-to-python').addEventListener('click', function () {
+            syncBlocksToPythonCode();
+            switchMode('python');
+            showToast('Blok berhasil diubah ke kode Python.');
+          });
+
+          // Editor Python real-time
+          var editor = document.getElementById('python-editor');
+          editor.addEventListener('input', function () {
+            state.codeByLevel[currentLevel().id] = editor.value;
+            persist();
+            renderEditorDiagnostics();
+          });
+
+          editor.addEventListener('scroll', function () {
+            document.getElementById('editor-gutter').scrollTop = editor.scrollTop;
+          });
+
+          document.getElementById('btn-clear-editor').addEventListener('click', function () {
+            editor.value = '';
+            state.codeByLevel[currentLevel().id] = '';
+            persist();
+            renderEditorDiagnostics();
+            editor.focus();
+          });
+
+          document.getElementById('btn-load-starter').addEventListener('click', function () {
+            var lvl = currentLevel();
+            editor.value = lvl.starterCode;
+            state.codeByLevel[lvl.id] = lvl.starterCode;
+            persist();
+            renderEditorDiagnostics();
+            showToast('Contoh kode awal dimuat ulang.');
+          });
+
+          function showHint() {
+            appendLog('Petunjuk: ' + currentLevel().hint, 'info');
+            showToast(currentLevel().hint);
+          }
+
+          document.getElementById('btn-load-hint').addEventListener('click', showHint);
+          document.getElementById('btn-load-hint-py').addEventListener('click', showHint);
+
+          // Simulasi
+          document.getElementById('btn-run-sim').addEventListener('click', runFullSimulation);
+          document.getElementById('btn-step-sim').addEventListener('click', stepSimulation);
+          document.getElementById('btn-reset-sim').addEventListener('click', function () {
+            resetSimulation(true);
+          });
+
+          // Piagam
+          document.getElementById('btn-go-next-incomplete').addEventListener('click', function () {
+            if (!state.completed.beginner) switchTab('beginner');
+            else if (!state.completed.intermediate) switchTab('intermediate');
+            else switchTab('expert');
+          });
+          document.getElementById('btn-print-cert').addEventListener('click', function () {
+            window.print();
+          });
+          document
+            .getElementById('btn-download-cert-html')
+            .addEventListener('click', downloadCertificateHTML);
+          document
+            .getElementById('btn-sync-portal-tracker')
+            .addEventListener('click', syncToPortalTracker);
+        }
+
+        /* =================================================================
+         * INISIALISASI
+         * ================================================================= */
+        function init() {
+          syncThemeUI();
+          setupAudioNarration();
+          setupIdentity();
+          bindEvents();
+          updateOverallProgress();
+          switchTab('beginner');
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
+</html>

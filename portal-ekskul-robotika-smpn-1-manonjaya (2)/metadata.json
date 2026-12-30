@@ -1,0 +1,6 @@
+{
+  "name": "Portal Ekskul Robotika SMPN 1 Manonjaya",
+  "description": "Portal belajar dan LKPD interaktif ekstrakurikuler robotika (Scratch ke Python dan Arduino Uno) untuk SMP Negeri 1 Manonjaya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

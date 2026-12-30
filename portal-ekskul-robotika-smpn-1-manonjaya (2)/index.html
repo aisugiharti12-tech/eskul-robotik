@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Ekskul Robotika SMP Negeri 1 Manonjaya</title>
+    <meta
+      name="description"
+      content="Portal belajar dan LKPD interaktif ekstrakurikuler robotika (Scratch ke Python dan Arduino Uno) untuk SMP Negeri 1 Manonjaya."
+    />
+    <meta property="og:title" content="Portal Ekskul Robotika SMP Negeri 1 Manonjaya" />
+    <meta
+      property="og:description"
+      content="Portal belajar dan LKPD interaktif ekstrakurikuler robotika (Scratch ke Python dan Arduino Uno) untuk SMP Negeri 1 Manonjaya."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0284c7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Terapkan tema tersimpan sebelum halaman dirender agar tidak berkedip
+      (function () {
+        try {
+          var saved = localStorage.getItem('robotika_manonjaya_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <!-- 1. NAVBAR -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-inner">
+        <a href="#beranda" class="brand-link" aria-label="Portal Robotika SMP Negeri 1 Manonjaya">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="6" y="6" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2" />
+            <rect x="10.5" y="10.5" width="7" height="7" rx="1.5" fill="currentColor" />
+            <path
+              d="M10 2V6M18 2V6M10 22V26M18 22V26M2 10H6M2 18H6M22 10H26M22 18H26"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-text">SMPN 1 Manonjaya</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#beranda" class="nav-link is-active">Beranda</a>
+          <a href="#daftar-lkpd" class="nav-link">Daftar LKPD</a>
+          <a href="#kelompok" class="nav-link">5 Kelompok</a>
+          <a href="#silabus" class="nav-link">Unduh Silabus</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="btn-theme-toggle"
+            aria-label="Aktifkan mode gelap"
+            title="Ganti tema terang / gelap"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span class="theme-label" id="theme-label">Gelap</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="btn-mobile-menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Buka menu navigasi"
+          >
+            <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#beranda" class="mobile-nav-link">Beranda</a>
+          <a href="#daftar-lkpd" class="mobile-nav-link">Daftar LKPD</a>
+          <a href="#kelompok" class="mobile-nav-link">5 Kelompok</a>
+          <a href="#tracker" class="mobile-nav-link">Tracker Progres</a>
+          <a href="#silabus" class="mobile-nav-link">Unduh Silabus</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="konten-utama">
+      <!-- 5. BANNER PENGUMUMAN (Dapat ditutup, tersimpan di localStorage) -->
+      <div class="announcement-wrap" id="announcement-banner" role="region" aria-label="Pengumuman kegiatan">
+        <div class="container announcement-inner">
+          <div class="announcement-copy">
+            <strong class="announcement-title" id="announcement-title">Modul Aktif Semester Ini</strong>
+            <span class="announcement-sep" aria-hidden="true">·</span>
+            <p class="announcement-text" id="announcement-text">
+              LKPD Pertemuan 1 (Logika Urutan) dan Pertemuan 2 (Hello Arduino: LED) sudah aktif.
+            </p>
+          </div>
+          <div class="announcement-actions">
+            <a href="lkpd/pertemuan-1.html" class="announcement-link">Pertemuan 1</a>
+            <a href="lkpd/pertemuan-2.html" class="announcement-link">Pertemuan 2</a>
+            <button
+              type="button"
+              class="announcement-close"
+              id="btn-close-announcement"
+              aria-label="Tutup pengumuman"
+              title="Tutup pengumuman"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. HERO -->
+      <section class="hero-section" id="beranda">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <p class="hero-kicker">Ekstrakurikuler Robotika · Scratch ke Python &amp; Arduino Uno</p>
+            <h1 class="hero-title">Portal Belajar &amp; LKPD Interaktif Robotika</h1>
+            <p class="hero-desc">
+              Ruang belajar terpadu SMP Negeri 1 Manonjaya untuk 1 semester penuh. Pelajari logika
+              urutan lewat Scratch, lanjut ke sintaks Python, hingga merakit sensor dan proyek
+              Arduino Uno secara berkelompok.
+            </p>
+            <div class="hero-actions">
+              <a href="#daftar-lkpd" class="btn btn-primary btn-lg">
+                <span>Jelajahi 12 Pertemuan</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#silabus" class="btn btn-secondary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                </svg>
+                <span>Unduh Silabus</span>
+              </a>
+            </div>
+            <p class="hero-note">
+              Offline-ready · Progres tersimpan otomatis di perangkat ini · Tanpa login
+            </p>
+          </div>
+
+          <div class="hero-media">
+            <figure class="hero-frame">
+              <img
+                src="src/assets/images/hero_robotics_lab_1798259882675.jpg"
+                alt="Meja praktik ekstrakurikuler robotika berisi papan Arduino Uno, breadboard LED, sensor ultrasonik, motor servo, dan laptop pemrograman blok"
+                referrerpolicy="no-referrer"
+                class="hero-img"
+              />
+              <figcaption class="hero-caption">
+                <span>Kit Praktik Arduino Uno</span>
+                <span aria-hidden="true">·</span>
+                <span>5 meja kelompok aktif di laboratorium sekolah</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 3. STATISTIK (baris penuh 4 kolom tepat di bawah Hero) -->
+        <div class="container">
+          <div class="stats-grid" id="stats-grid" aria-label="Ringkasan program ekskul robotika"></div>
+        </div>
+      </section>
+
+      <!-- 6. TIMELINE SESI 90 MENIT -->
+      <section class="section" id="timeline">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Struktur Pertemuan</p>
+              <h2 class="section-title">Alur Sesi Praktik 90 Menit</h2>
+            </div>
+            <p class="section-subtitle">
+              Setiap pertemuan dibagi menjadi empat tahap terukur agar seluruh 5 peran kelompok
+              aktif bekerja dan target praktik tuntas tepat waktu.
+            </p>
+          </div>
+
+          <div class="timeline-track" id="timeline-track" aria-label="Proporsi waktu 90 menit"></div>
+          <div class="timeline-grid" id="timeline-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. GALERI DOKUMENTASI KEGIATAN -->
+      <section class="section section-muted" id="galeri">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Dokumentasi Laboratorium</p>
+              <h2 class="section-title">Galeri Kegiatan Robotika</h2>
+            </div>
+            <p class="section-subtitle">
+              Ilustrasi momen belajar dari sesi logika blok, perakitan LED, uji sensor, hingga
+              demo kelompok. Klik foto untuk memperbesar.
+            </p>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 7. DAFTAR 12 LKPD -->
+      <section class="section" id="daftar-lkpd">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Kurikulum 1 Semester</p>
+              <h2 class="section-title">Daftar 12 LKPD Interaktif</h2>
+            </div>
+            <p class="section-subtitle">
+              Cari materi atau saring berdasarkan level. Setiap pertemuan dilengkapi naskah podcast
+              30 detik yang siap dibacakan atau disalin saat briefing.
+            </p>
+          </div>
+
+          <div class="lkpd-toolbar">
+            <div class="search-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="lkpd-search"
+                class="search-input"
+                placeholder="Cari judul, komponen, atau konsep (misal: LED, servo, loop)..."
+                aria-label="Cari LKPD pertemuan"
+              />
+              <button
+                type="button"
+                id="btn-clear-search"
+                class="search-clear"
+                aria-label="Hapus kata kunci pencarian"
+                hidden
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter level LKPD">
+              <button type="button" class="filter-btn is-active" data-filter="semua" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="filter-btn" data-filter="tersedia" role="tab" aria-selected="false">Tersedia</button>
+              <button type="button" class="filter-btn" data-filter="Dasar" role="tab" aria-selected="false">Dasar (1-5)</button>
+              <button type="button" class="filter-btn" data-filter="Sensor" role="tab" aria-selected="false">Sensor (6-10)</button>
+              <button type="button" class="filter-btn" data-filter="Proyek" role="tab" aria-selected="false">Proyek (11-12)</button>
+            </div>
+          </div>
+
+          <p class="results-meta" id="lkpd-results-meta">Menampilkan 12 dari 12 pertemuan</p>
+          <div class="lkpd-grid" id="lkpd-grid"></div>
+          <div class="empty-state" id="lkpd-empty" hidden>
+            <p class="empty-title">Tidak ada pertemuan yang cocok</p>
+            <p class="empty-desc">Coba ubah kata kunci pencarian atau pilih filter "Semua".</p>
+            <button type="button" class="btn btn-secondary" id="btn-reset-filter">Tampilkan Semua Pertemuan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. KELOMPOK & ROTASI PERAN -->
+      <section class="section section-muted" id="kelompok">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Kolaborasi 25 Siswa</p>
+              <h2 class="section-title">5 Kelompok &amp; Rotasi Peran</h2>
+            </div>
+            <p class="section-subtitle">
+              Setiap kelompok berisi 5 siswa dengan 1 kit Arduino Uno. Gunakan tombol Putar Peran
+              setiap pertemuan agar seluruh siswa merasakan peran teknis dan kepemimpinan.
+            </p>
+          </div>
+
+          <div class="role-toolbar">
+            <div class="role-legend" id="role-legend" aria-label="Daftar 5 peran kelompok"></div>
+            <div class="role-controls">
+              <span class="shift-readout" id="role-shift-readout">Rotasi ke-1</span>
+              <button type="button" class="btn btn-primary" id="btn-rotate-roles">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+                <span>Putar Peran</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-reset-roles">Reset Peran</button>
+            </div>
+          </div>
+
+          <div class="groups-grid" id="groups-grid"></div>
+        </div>
+      </section>
+
+      <!-- 9. TRACKER PROGRES -->
+      <section class="section" id="tracker">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Pemantauan Semester</p>
+              <h2 class="section-title">Tracker Progres 12 Pertemuan</h2>
+            </div>
+            <p class="section-subtitle">
+              Centang pertemuan yang telah tuntas per kelompok. Data tersimpan otomatis di
+              localStorage browser. Kelompok yang mencapai 12/12 dapat mencetak piagam otomatis.
+            </p>
+          </div>
+
+          <div class="tracker-summary">
+            <div class="tracker-summary-info">
+              <p class="tracker-summary-label">Capaian keseluruhan kelas</p>
+              <p class="tracker-summary-value" id="overall-progress-text">0 dari 60 sesi kelompok selesai (0%)</p>
+            </div>
+            <button type="button" class="btn btn-danger-outline" id="btn-open-reset-tracker">
+              Reset Progres
+            </button>
+          </div>
+
+          <div class="progress-bar progress-bar-lg" role="progressbar" aria-label="Progres keseluruhan kelas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+
+          <div class="tracker-table-wrap">
+            <table class="tracker-table" id="tracker-table">
+              <thead id="tracker-thead"></thead>
+              <tbody id="tracker-tbody"></tbody>
+            </table>
+          </div>
+          <p class="tracker-hint">
+            Geser tabel ke samping pada layar HP untuk melihat seluruh kolom P01 sampai P12.
+          </p>
+        </div>
+      </section>
+
+      <!-- 10. UNDUH SILABUS -->
+      <section class="section section-muted" id="silabus">
+        <div class="container">
+          <div class="syllabus-card">
+            <div class="syllabus-info">
+              <p class="section-kicker">Dokumen Administrasi Ekskul</p>
+              <h2 class="section-title">Unduh &amp; Pratinjau Silabus Semester</h2>
+              <p class="syllabus-desc">
+                Seluruh dokumen dihasilkan langsung di perangkat tanpa koneksi internet. Format HTML
+                siap cetak sudah disetel untuk kertas <strong>A4 Landscape</strong> lengkap dengan
+                kolom pengesahan Kepala Sekolah dan Pembina Ekskul.
+              </p>
+              <ul class="syllabus-list">
+                <li>Tabel lengkap 12 pertemuan, level, tujuan belajar, dan kebutuhan komponen</li>
+                <li>Rincian struktur sesi 90 menit dan sistem 5 peran kelompok</li>
+                <li>Format CSV mendukung Microsoft Excel dengan karakter bahasa Indonesia rapi (UTF-8)</li>
+              </ul>
+            </div>
+
+            <div class="syllabus-actions">
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-download-html">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                </svg>
+                <span>Unduh HTML Siap Cetak (A4)</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg btn-block" id="btn-download-csv">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h8" />
+                </svg>
+                <span>Unduh CSV untuk Excel</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg btn-block" id="btn-preview-syllabus">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span>Pratinjau Cetak / PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11. FOOTER & TANDA TANGAN -->
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="signature-section" aria-label="Kolom pengesahan dokumen">
+          <div class="signature-block">
+            <p class="sig-label">Mengetahui,</p>
+            <p class="sig-role">Kepala Sekolah</p>
+            <div class="sig-space" aria-hidden="true"></div>
+            <p class="sig-name">Asep Nurulloh</p>
+            <p class="sig-nip">NIP. ....................</p>
+          </div>
+
+          <div class="signature-block">
+            <p class="sig-label">Manonjaya, ....................</p>
+            <p class="sig-role">Pembina Ekskul Robotika</p>
+            <div class="sig-space" aria-hidden="true"></div>
+            <p class="sig-name">Tata Iswadi</p>
+            <p class="sig-nip">NIP. ....................</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-brand">
+            <strong>SMP Negeri 1 Manonjaya</strong>
+            <span aria-hidden="true">·</span>
+            <span>Ekstrakurikuler Robotika (Scratch, Python, Arduino Uno)</span>
+          </div>
+          <nav class="footer-nav" aria-label="Tautan bawah">
+            <a href="#beranda">Beranda</a>
+            <a href="#daftar-lkpd">Daftar LKPD</a>
+            <a href="#kelompok">5 Kelompok</a>
+            <a href="#silabus">Unduh Silabus</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL: NASKAH PODCAST 30 DETIK -->
+    <div class="modal-backdrop" id="modal-podcast" role="dialog" aria-modal="true" aria-labelledby="podcast-modal-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="podcast-modal-meta">Pertemuan 01 · Naskah Podcast 30 detik</p>
+            <h3 class="modal-title" id="podcast-modal-title">Judul Podcast</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="modal-podcast" aria-label="Tutup modal podcast">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="podcast-speaker" id="podcast-modal-speaker">Pembicara: Pembina Robotika · Estimasi baca ±30 detik (70–85 kata)</p>
+          <blockquote class="podcast-script" id="podcast-modal-script"></blockquote>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="btn-copy-podcast">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-podcast-label">Salin Naskah</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-podcast">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: UBAH NAMA ANGGOTA KELOMPOK -->
+    <div class="modal-backdrop" id="modal-edit-group" role="dialog" aria-modal="true" aria-labelledby="edit-group-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="edit-group-meta">Edit Anggota · Tersimpan Otomatis</p>
+            <h3 class="modal-title" id="edit-group-title">Ubah Nama Kelompok</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="modal-edit-group" aria-label="Tutup modal edit anggota">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="form-edit-group">
+          <div class="modal-body" id="edit-group-fields"></div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            <button type="button" class="btn btn-secondary" data-close-modal="modal-edit-group">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: KONFIRMASI RESET PROGRES -->
+    <div class="modal-backdrop" id="modal-reset-confirm" role="dialog" aria-modal="true" aria-labelledby="reset-confirm-title" hidden>
+      <div class="modal-panel modal-panel-sm">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Konfirmasi Tindakan</p>
+            <h3 class="modal-title" id="reset-confirm-title">Reset seluruh progres?</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="modal-reset-confirm" aria-label="Tutup konfirmasi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="confirm-text">
+            Semua tanda centang dari Pertemuan 1 sampai 12 untuk kelima kelompok akan dikosongkan.
+            Daftar nama siswa dan pengaturan tema tidak akan terhapus.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="btn-confirm-reset-tracker">Ya, Reset Semua</button>
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-reset-confirm">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: LIGHTBOX GALERI -->
+    <div class="modal-backdrop" id="modal-gallery" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" hidden>
+      <div class="modal-panel modal-panel-lg">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="gallery-modal-category">Dokumentasi</p>
+            <h3 class="modal-title" id="gallery-modal-title">Judul Foto</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="modal-gallery" aria-label="Tutup pratinjau foto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="gallery-modal-img" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+          <p class="lightbox-caption" id="gallery-modal-caption"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: PRATINJAU CETAK SILABUS A4 LANDSCAPE -->
+    <div class="modal-backdrop" id="modal-syllabus-preview" role="dialog" aria-modal="true" aria-labelledby="syllabus-modal-title" hidden>
+      <div class="modal-panel modal-panel-xl">
+        <div class="modal-header no-print">
+          <div>
+            <p class="modal-kicker">Pratinjau Kertas A4 Landscape</p>
+            <h3 class="modal-title" id="syllabus-modal-title">Silabus Ekskul Robotika SMP Negeri 1 Manonjaya</h3>
+          </div>
+          <div class="modal-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-print-syllabus">Cetak / Simpan PDF</button>
+            <button type="button" class="modal-close" data-close-modal="modal-syllabus-preview" aria-label="Tutup pratinjau silabus">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="print-sheet" id="syllabus-preview-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: PIAGAM OTOMATIS KELOMPOK -->
+    <div class="modal-backdrop" id="modal-certificate" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+      <div class="modal-panel modal-panel-xl">
+        <div class="modal-header no-print">
+          <div>
+            <p class="modal-kicker">Piagam Otomatis · 12/12 Pertemuan Selesai</p>
+            <h3 class="modal-title" id="cert-modal-title">Piagam Penyelesaian Semester</h3>
+          </div>
+          <div class="modal-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-print-certificate">Cetak / Simpan PDF</button>
+            <button type="button" class="modal-close" data-close-modal="modal-certificate" aria-label="Tutup piagam">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="certificate-sheet" id="certificate-preview-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
